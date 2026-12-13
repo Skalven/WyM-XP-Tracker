@@ -1,0 +1,11 @@
+# Satu nick per baris. Baris yang diawali # diabaikan.
+Greamle WyM
+TP KamaSei WyM
+Tp Kurt WyM
+LGN KaisPyon
+GZ Moon WyM
+LGN DeblinPyon
+Hoshine WyM
+TP Melten WyM
+TP RUBEDO WyM
+Tezkii WyM
