@@ -12,7 +12,7 @@ body>*{max-width:980px;margin-left:auto;margin-right:auto}
 /* ===== Header & tombol navigasi ===== */
 .hero{padding:18px 16px;border-radius:var(--r);background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(34,211,238,.12));border:1px solid var(--bd);box-shadow:0 10px 40px rgba(0,0,0,.35);margin-bottom:12px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 70%);pointer-events:none}
-.hero h1{padding-right:130px}
+.hero h1{padding-right:172px}
 h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px;background:linear-gradient(90deg,#fff,#a5b4fc 45%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:4px 0 0;color:var(--mut);font-size:13px;padding-right:20px}
 .gear{position:absolute;right:12px;top:12px;z-index:2;color:#fff;background:rgba(255,255,255,.12);border:1px solid var(--bd);padding:8px 13px;border-radius:999px;font-weight:700;font-size:13px;backdrop-filter:blur(6px);transition:all .2s;cursor:pointer}
@@ -61,8 +61,8 @@ button.a:active{transform:scale(.97)}
 /* ===== Tab skill ===== */
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;position:sticky;top:0;z-index:5;scrollbar-width:none;background:linear-gradient(180deg,var(--bg) 60%,transparent)}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;color:var(--mut);background:var(--card);border:1px solid var(--bd);padding:8px 15px;border-radius:999px;font-weight:600;font-size:13px;text-transform:capitalize;transition:all .2s}
-.tabs button:hover{color:#fff;border-color:var(--ac)}
+.tabs button{display:inline-flex;align-items:center;gap:7px;flex:none;color:var(--mut);background:var(--card);border:1px solid var(--bd);padding:8px 15px;border-radius:999px;font-weight:600;font-size:13px;text-transform:capitalize;transition:all .2s}
+.ski{width:20px;height:20px;flex:none;object-fit:cover;border-radius:6px}.ski.e{width:auto;font-size:15px;line-height:20px}.tabs button:hover{color:#fff;border-color:var(--ac)}
 .tabs button.tc{border-style:dashed;border-color:rgba(251,191,36,.5);color:#fde68a}
 .tabs button.on{color:#fff;border-color:transparent;border-style:solid;background:linear-gradient(135deg,var(--ac),#0ea5e9);box-shadow:0 6px 20px rgba(99,102,241,.45)}
 /* ===== Tabel utama ===== */
@@ -151,7 +151,7 @@ input.sw:checked{background:linear-gradient(135deg,var(--ac),#0ea5e9)}input.sw:c
 .pri{width:100%;color:#fff;border:0;border-radius:14px;padding:13px;font-weight:800;font-size:15px;background:linear-gradient(135deg,var(--ac),#0ea5e9);box-shadow:0 8px 24px rgba(99,102,241,.45);transition:transform .12s}
 .pri:active{transform:scale(.98)}
 .imsg{margin-top:6px;min-height:18px;color:var(--ac2)}
-@media(max-width:560px){h1{font-size:19px}.hero h1{padding-right:110px}th,td{padding:8px 8px}.cr em{width:110px}}
+@media(max-width:560px){h1{font-size:19px}.hero h1{padding-right:150px}th,td{padding:8px 8px}.cr em{width:110px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:2.5s!important}tbody tr{animation:none!important}}
 /* ===== Cetak / PDF ===== */
 @media print{
@@ -198,7 +198,7 @@ body.quickmode #mainbox,body.quickmode #stmtbox,body.quickmode #calcbox,body.qui
 .bad{color:var(--bad);font-weight:700}.okc{color:var(--ok);font-weight:700}.wn{color:var(--warn)}
 #vbar{display:none}
 #vbar{margin:8px 0;padding:8px 12px;border:1px solid rgba(251,191,36,.5);background:rgba(251,191,36,.1);border-radius:12px;color:#fde68a}
-#adminbox{display:none}body.adminmode #adminbox{display:block}body.adminmode #mainbox,body.adminmode #stmtbox,body.adminmode #calcbox,body.adminmode #rankbox,body.adminmode #sharebox,body.adminmode #quickbox{display:none!important}body.readonly .gear:not(.keep){display:none}body.readonly button[data-n]{display:none}#sheet.cmponly #seg{display:none}#crop{display:none;position:fixed;inset:0;z-index:300;background:rgba(5,8,18,.8);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}#crop.on{display:flex}.cp{width:100%;max-width:340px;background:linear-gradient(180deg,#171f3d,#0d1226);border:1px solid var(--bd);border-radius:20px;padding:14px 16px 16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}.cp .sh-h{padding:0 0 8px}#cvc{display:block;width:100%;max-width:280px;aspect-ratio:1;margin:0 auto;border-radius:12px;background:#000;touch-action:none;cursor:grab}#cvc:active{cursor:grabbing}.cp .admrow{justify-content:center}body.viewmode .cbtn.adm{display:none}#hcorner{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px;align-items:center}.cbtn{width:36px;height:36px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.12);border:1px solid var(--bd);cursor:pointer;position:relative;transition:all .2s;backdrop-filter:blur(6px)}.cbtn:hover{background:rgba(255,255,255,.2)}.cbtn svg{width:18px;height:18px}.cbtn.on{box-shadow:0 0 0 2px var(--ac)}.cbtn .ok{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #0b1020}.avi{display:flex;width:100%;height:100%;border-radius:50%;overflow:hidden;align-items:center;justify-content:center}.avi img,.pav img{width:100%;height:100%;object-fit:cover}.cbtn .avi svg{width:20px;height:20px}.prof{display:flex;gap:14px;align-items:center;margin-bottom:12px}.pav{width:72px;height:72px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd)}.pav svg{width:40px;height:40px}.prof .pin{flex:1;min-width:0}.hero h1{padding-right:92px!important}#adminbox textarea{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospace}.admrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#adminbox{display:none}body.adminmode #adminbox{display:block}body.adminmode #mainbox,body.adminmode #stmtbox,body.adminmode #calcbox,body.adminmode #rankbox,body.adminmode #sharebox,body.adminmode #quickbox{display:none!important}body.readonly .gear:not(.keep){display:none}body.readonly button[data-n]{display:none}#sheet.cmponly #seg{display:none}#crop{display:none;position:fixed;inset:0;z-index:300;background:rgba(5,8,18,.8);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}#crop.on{display:flex}.cp{width:100%;max-width:340px;background:linear-gradient(180deg,#171f3d,#0d1226);border:1px solid var(--bd);border-radius:20px;padding:14px 16px 16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}.cp .sh-h{padding:0 0 8px}#cvc{display:block;width:100%;max-width:280px;aspect-ratio:1;margin:0 auto;border-radius:12px;background:#000;touch-action:none;cursor:grab}#cvc:active{cursor:grabbing}.cp .admrow{justify-content:center}body.viewmode .cbtn.adm{display:none}#hcorner{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px;align-items:center}.cbtn{width:36px;height:36px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.12);border:1px solid var(--bd);cursor:pointer;position:relative;transition:all .2s;backdrop-filter:blur(6px)}.cbtn:hover{background:rgba(255,255,255,.2)}.cbtn svg{width:18px;height:18px}.cbtn.on{box-shadow:0 0 0 2px var(--ac)}.cbtn .ok{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #0b1020}.avi{display:flex;width:100%;height:100%;border-radius:50%;overflow:hidden;align-items:center;justify-content:center}.avi img,.pav img{width:100%;height:100%;object-fit:cover}.cbtn .avi svg{width:20px;height:20px}.prof{display:flex;gap:14px;align-items:center;margin-bottom:12px}.pav{width:72px;height:72px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd)}.pav svg{width:40px;height:40px}.prof .pin{flex:1;min-width:0}.hero h1{padding-right:140px!important}#adminbox textarea{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospace}.admrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 body.viewmode #vbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 body.viewmode .gear:not(.keep){display:none}
 .mt2{margin-top:10px}
@@ -211,7 +211,7 @@ details.col[open]>summary:after{content:"\25B4"}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.tgrid label{font-size:12px;color:var(--mut);display:block}.tgrid input[type=text],.tgrid select{width:100%}
 .tgrid .full{grid-column:1/-1}
 .tgrid .tchk{margin:2px 0}
-#drw{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s .3s}#drw.on{visibility:visible;transition-delay:0s}#drw .bk{position:absolute;inset:0;background:rgba(5,8,18,.62);backdrop-filter:blur(4px);opacity:0;transition:opacity .28s}#drw.on .bk{opacity:1}#drw .pn{position:absolute;top:0;right:0;bottom:0;width:min(78vw,280px);background:linear-gradient(180deg,#171f3d,#0d1226);border-left:1px solid var(--bd);box-shadow:-20px 0 60px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}#drw.on .pn{transform:none}#drw .sh-h{padding:0 0 6px}.dit{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:14px;color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--bd);font-weight:700;font-size:15px;text-align:left;cursor:pointer;transition:background .2s}.dit:hover{background:rgba(255,255,255,.12)}.dit i{font-style:normal;width:26px;text-align:center;font-size:19px}.dit.on{background:linear-gradient(135deg,var(--ac),#0ea5e9);border-color:transparent;box-shadow:0 6px 20px rgba(99,102,241,.45)}.cbtn.mn svg{width:20px;height:20px}.hero h1{padding-right:136px!important}
+#drw{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s .3s}#drw.on{visibility:visible;transition-delay:0s}#drw .bk{position:absolute;inset:0;background:rgba(5,8,18,.62);backdrop-filter:blur(4px);opacity:0;transition:opacity .28s}#drw.on .bk{opacity:1}#drw .pn{position:absolute;top:0;right:0;bottom:0;width:min(78vw,280px);background:linear-gradient(180deg,#171f3d,#0d1226);border-left:1px solid var(--bd);box-shadow:-20px 0 60px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}#drw.on .pn{transform:none}#drw .sh-h{padding:0 0 6px}.dit{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:14px;color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--bd);font-weight:700;font-size:15px;text-align:left;cursor:pointer;transition:background .2s}.dit:hover{background:rgba(255,255,255,.12)}.dit i{font-style:normal;width:26px;text-align:center;font-size:19px}.dit.on{background:linear-gradient(135deg,var(--ac),#0ea5e9);border-color:transparent;box-shadow:0 6px 20px rgba(99,102,241,.45)}.cbtn.mn svg{width:20px;height:20px}.hero h1{padding-right:178px!important}
 #drw .bk{background:rgba(5,8,18,.28);backdrop-filter:none}#drw .pn{position:fixed;top:56px;right:12px;bottom:auto;left:auto;width:176px;max-width:calc(100vw - 24px);padding:6px;gap:4px;overflow:visible;border:1px solid var(--bd);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.55);transform-origin:top right;transform:scale(.6) translate(10px,-10px);opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s}#drw.on .pn{transform:none;opacity:1}.dit{padding:10px 11px;font-size:14px;gap:9px;border-radius:11px}.dit i{width:22px;font-size:17px}
 .dit b{margin-left:auto;font-size:11px;color:#fff;background:#f59e0b;border-radius:999px;padding:1px 7px}.dit b:empty{display:none}.cbtn.nb::after{content:"";position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;background:#f59e0b;border:2px solid #0b1020}
 .hadm{display:none;margin-top:7px;font-size:13px;font-weight:700;color:#fde68a;word-break:break-word}.hadm.on{display:block}
@@ -231,6 +231,15 @@ details.col[open]>summary:after{content:"\25B4"}
 @media print{#cres .c b{color:#000!important}#cres .c{background:none!important}.kc{background:none!important}}
 .pvr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd)}.pvt{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;flex:none}.pvt img{width:100%;height:100%;object-fit:cover}.pvn{flex:1;min-width:0;word-break:break-word;font-size:13px;font-weight:600}.pvn small{opacity:.6;font-weight:500}.pvr .a{margin:0;padding:7px 10px}#pavlist{max-height:320px;overflow:auto;margin:6px 0}.mhn{display:flex;align-items:center;gap:10px;min-width:0}.pimg{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--ac2);flex:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}.vav{overflow:hidden}.vav img{width:100%;height:100%;object-fit:cover}
 .cwr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--bd)}.cwr .tchk{flex:1;min-width:0}.cwr .cwn{font-weight:700;word-break:break-word}.cwr small{flex:1 1 100%;opacity:.6;word-break:break-all;font-size:11px}.cwr .a{margin:0;padding:6px 10px}.cwadd{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}.cwadd input{width:100%;box-sizing:border-box}#cwtx{width:100%;box-sizing:border-box;min-height:120px;resize:vertical}.cwct{font-size:11px;opacity:.7;text-align:right}.cwok{color:#34d399}.cwno{color:#f87171}#cwres div{font-size:13px;padding:2px 0;word-break:break-word}
+#cdbox{display:none}body.cdmode #cdbox{display:block}body.cdmode #mainbox,body.cdmode #stmtbox,body.cdmode #calcbox,body.cdmode #rankbox,body.cdmode #sharebox,body.cdmode #quickbox,body.cdmode #adminbox{display:none!important}
+.cdh{display:flex;align-items:center;gap:14px;margin:12px 0 14px}.cdh svg{width:68px;height:68px;flex:none;color:#fff}.cdh h2{margin:0;font-size:22px}.cdh p{margin:3px 0 0;font-size:12px;opacity:.7;line-height:1.4}
+.cdw{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.cdk{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;border:1px solid var(--bd);background:var(--card);cursor:pointer;min-width:0;transition:background .2s}.cdk:hover{background:rgba(255,255,255,.1)}.cdk em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.5px;opacity:.7}.cdk b{font-variant-numeric:tabular-nums;font-size:22px;white-space:nowrap;margin:2px 0}.cdk small{font-size:11px;opacity:.65;line-height:1.3}.cdk .pb{height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.cdk .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#0ea5e9);transition:width .8s}.cdk.soon b{color:#fbbf24}.cdk.soon .pb i{background:#fbbf24}
+.cdk.boom{border-color:#fbbf24;animation:cdboom 1.2s ease-out 3}@keyframes cdboom{0%{box-shadow:0 0 0 0 rgba(251,191,36,.7);transform:scale(1)}40%{transform:scale(1.06)}100%{box-shadow:0 0 0 16px rgba(251,191,36,0);transform:scale(1)}}.cdk.boom b{color:#fbbf24}.cdp{position:absolute;left:50%;top:50%;pointer-events:none;font-style:normal;font-size:14px;z-index:5}
+@media(prefers-reduced-motion:reduce){.cdk.boom{animation:none;background:rgba(251,191,36,.2)}}
+.cbtn.cdb .cbl{display:none;font-size:12px;font-weight:700;white-space:nowrap}.cbtn.cdb.on{width:auto;padding:0 12px;gap:6px;border-radius:999px}.cbtn.cdb.on .cbl{display:inline}
+@media(max-width:430px){.cbtn.cdb.on{width:36px;padding:0;border-radius:50%}.cbtn.cdb.on .cbl{display:none}}
+@media print{#cdbox{display:none!important}}
 </style></head><body>
 <!-- ===== Indikator loading & toast ===== -->
 <div id="topbar"><i></i></div><div id="toasts"></div>
@@ -293,6 +302,7 @@ details.col[open]>summary:after{content:"\25B4"}
 <div class="admrow"><button class="a" onclick="admMake()">Buat admin.json</button></div><textarea id="admout" readonly placeholder="Isi admin.json muncul di sini"></textarea><div class="admrow"><button class="a" onclick="admCopyOut()">Salin isi</button></div><div class="s" id="admmsg2"></div></div>
 <div class="s" id="admmsg" style="margin-top:6px"></div>
 <div class="s" style="margin-top:8px">Catatan keamanan: pengunci ini berjalan di browser, jadi mencegah pengunjung biasa mengubah tampilan dan pengaturan, tetapi bukan pengaman penuh. Data bersama (players.txt, admin.json, dan Secret webhook) tetap hanya aman jika akses menulis ke repositori GitHub dibatasi.</div></div></div>
+<div id="cdbox"><div class="cdh"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="rgba(255,255,255,.06)" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 7v5M32 52v5M7 32h5M52 32h5"/></g><line id="cdhh" x1="32" y1="32" x2="32" y2="18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><line id="cdmm" x1="32" y1="32" x2="32" y2="12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><line id="cdss" x1="32" y1="36" x2="32" y2="10" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><circle cx="32" cy="32" r="2.6" fill="#fbbf24"/></svg><div><h2>Countdown</h2><p>Hitung mundur reset harian, mingguan, bulanan, dan tahunan (pukul 06.00). Ketuk kartu untuk melihat waktu reset berikutnya.</p></div></div><div id="cdw" class="cdw" aria-label="Hitung mundur reset"></div></div>
 <div id="quickbox"><div class="col"><div class="top"><span>Cari pemain di highscore</span><em id="qm"></em></div>
 <div class="cg"><div style="grid-column:1/-1"><label for="qn">Nick (maks. 5, pisahkan dengan koma atau baris baru)</label><input id="qn" type="text" autocomplete="off" placeholder="mis. Greamle WyM, Tezkii WyM" style="width:100%" onkeydown="if(event.key=='Enter')quickSearch()"></div>
 <div><label for="qs">Skill</label><select id="qs"></select></div>
@@ -337,7 +347,17 @@ details.col[open]>summary:after{content:"\25B4"}
 <div class="seg" id="seg"><button class="on" onclick="setPane(0)">Pemain</button><button onclick="setPane(1)">Umum</button><button onclick="setPane(2)">Export</button><button onclick="setPane(3)">Import</button><button onclick="setPane(4)">Compare</button></div>
 <div class="pane on" id="p0"><div class="lab"><span>Daftar nick</span><span class="badge" id="cnt">0 pemain</span></div>
 <textarea id="names" oninput="cnt()" spellcheck="false" placeholder="Satu nick per baris"></textarea>
-<div class="s" style="margin-top:6px">Satu nick per baris. Penulisan huruf besar atau kecil tidak berpengaruh.</div></div>
+<div class="s" style="margin-top:6px">Satu nick per baris. Penulisan huruf besar atau kecil tidak berpengaruh.</div>
+<div class="col" id="renbox" style="margin-top:12px"><div class="top"><span>Ganti nama pemain</span></div>
+<div class="s">Dipakai saat pemain mengganti nick di game. Riwayat XP dan gain nama lama dipindahkan ke nama baru, jadi gain harian, mingguan, bulanan, dan tahunan tidak mulai dari nol.</div>
+<div class="tchk" style="margin-top:8px"><input type="checkbox" id="renauto" onchange="renAutoSet()"><label for="renauto">Deteksi ganti nama otomatis (dicocokkan dengan XP dan rank di highscore overall)</label></div>
+<select id="renold" onchange="renInfo()" style="width:100%;margin-top:8px"></select>
+<input id="rennew" maxlength="40" placeholder="Nama baru (persis seperti di highscore)" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;margin-top:6px">
+<div class="s" id="reninfo"></div>
+<button class="a" onclick="renGo()" style="margin-top:6px">Transfer dan ganti nama</button>
+<div id="renlist"></div>
+<div class="admrow"><button class="a" onclick="alsCopy()">Salin aliases.json</button><button class="a" onclick="alsDl()">Unduh aliases.json</button></div>
+<div class="s" id="renmsg">Agar pengunjung juga memindahkan riwayat mereka, tempel aliases.json ke root repositori dan commit.</div></div></div>
 <div class="pane" id="p1">
 <div class="col"><div class="top"><span>Refresh otomatis</span><em id="ivv">60 dtk</em></div><input type="range" id="iv" min="10" max="300" step="5" value="60" oninput="$('ivv').textContent=this.value+' dtk'"><div class="s">Interval antar pembaruan data. Makin kecil makin sering.</div></div>
 <div class="row"><div class="t"><b>Lone Wolf</b><span>Gunakan papan highscore mode Lone Wolf.</span></div><input type="checkbox" class="sw" id="lw"></div>
@@ -347,12 +367,14 @@ details.col[open]>summary:after{content:"\25B4"}
 <div class="row"><div class="t"><b>Ringkasan harian</b><span>Tampil sekali setiap hari saat aplikasi dibuka, berisi gain hari yang baru berakhir. Hari berganti (reset) pukul 06.00 WIB.</span></div><div style="display:flex;gap:8px;align-items:center"><button class="a" style="margin:0" onclick="closeSet();showSummary('d')">Lihat</button><input type="checkbox" class="sw" id="dson" onchange="sumToggle('d')"></div></div>
 <div class="row"><div class="t"><b>Ringkasan mingguan</b><span>Tampil sekali setiap minggu baru (Senin pukul 06.00), berisi gain minggu lalu.</span></div><div style="display:flex;gap:8px;align-items:center"><button class="a" style="margin:0" onclick="closeSet();showSummary('w')">Lihat</button><input type="checkbox" class="sw" id="wson" onchange="sumToggle('w')"></div></div>
 <div class="row"><div class="t"><b>Ringkasan bulanan</b><span>Tampil sekali setiap bulan baru (tanggal 1 pukul 06.00), berisi gain bulan lalu.</span></div><div style="display:flex;gap:8px;align-items:center"><button class="a" style="margin:0" onclick="closeSet();showSummary('m')">Lihat</button><input type="checkbox" class="sw" id="mson" onchange="sumToggle('m')"></div></div>
+<div class="row"><div class="t"><b>Laporan tahunan</b><span>Tampil sekali setiap tahun baru (1 Januari pukul 06.00), berisi gain tahun lalu dan rincian per bulan.</span></div><div style="display:flex;gap:8px;align-items:center"><button class="a" style="margin:0" onclick="closeSet();showSummary('y')">Lihat</button><input type="checkbox" class="sw" id="yson" onchange="sumToggle('y')"></div></div>
 <div class="col" id="whbox"><div class="top"><span>Webhook Discord</span><em id="whs">belum diatur</em></div>
 <input id="whu" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/..." style="width:100%" onchange="whSave()">
 <div class="tchk"><input type="checkbox" id="whd" onchange="whSave()"><label for="whd">Kirim laporan harian otomatis</label></div>
 <div class="tchk"><input type="checkbox" id="whw" onchange="whSave()"><label for="whw">Kirim laporan mingguan otomatis</label></div>
 <div class="tchk"><input type="checkbox" id="whm2" onchange="whSave()"><label for="whm2">Kirim laporan bulanan otomatis</label></div>
-<div class="btn-grid"><button class="a" onclick="whTest()">Tes koneksi</button><button class="a" onclick="whSend('d')">Kirim harian</button><button class="a" onclick="whSend('w')">Kirim mingguan</button><button class="a" onclick="whSend('m')">Kirim bulanan</button></div>
+<div class="tchk"><input type="checkbox" id="why" onchange="whSave()"><label for="why">Kirim laporan tahunan otomatis (1 Januari)</label></div>
+<div class="btn-grid"><button class="a" onclick="whTest()">Tes koneksi</button><button class="a" onclick="whSend('d')">Kirim harian</button><button class="a" onclick="whSend('w')">Kirim mingguan</button><button class="a" onclick="whSend('m')">Kirim bulanan</button><button class="a" onclick="whSend('y')">Kirim tahunan</button></div>
 <div class="s" id="whm">URL webhook bersifat rahasia dan hanya disimpan di perangkat ini (tidak ikut backup). Pengiriman otomatis hanya berjalan saat aplikasi dibuka di perangkat ini, dan tidak perlu login admin setelah webhook diatur.</div></div>
 <div class="col" id="livebox"><div class="top"><span>Webhook Discord: laporan live</span><em id="lvs">nonaktif</em></div>
 <div class="s" style="margin-bottom:6px">Mengirim peringkat overall dan 10 skill (diurutkan sesuai rank pemain di daftar) lalu menutup dengan jumlah anggota dan total XP. Setiap pembaruan, pesan lama diganti agar chat tidak menumpuk.</div>
@@ -445,9 +467,9 @@ let cur="overall",data={},timer,busy=false,openK=null,PD=null,CMPK=null,CM=null,
    ============================================================ */
 const $=i=>document.getElementById(i),fmt=n=>n==null?"-":Number(n).toLocaleString("id-ID");
 
-const curN=()=>({calc:"kalkulator",rank:"peringkat",share:"bagikan",quick:"cari",admin:"admin"}[cur]||cur);
+const curN=()=>({calc:"kalkulator",rank:"peringkat",share:"bagikan",quick:"cari",admin:"admin",cd:"countdown"}[cur]||cur);
 
-const names=()=>$("names").value.split("\n").map(s=>s.trim()).filter(Boolean);
+const names=()=>{const a=$("names").value.split("\n").map(s=>s.trim()).filter(Boolean);if(!ALS_N)return a;const seen=new Set(),o=[];a.forEach(function(n){const f=ALS_MAP[n.toLowerCase()],nm=f?(ALS_DISP[f]||f):n,kk=nm.toLowerCase();if(!seen.has(kk)){seen.add(kk);o.push(nm)}});return o};
 
 const H=()=>JSON.parse(localStorage.hist||"{}"),RKS=()=>JSON.parse(localStorage.rk||"{}"),hk=(s,k)=>`${$("lw").checked?"lw":"n"}|${s}|${k}`;
 
@@ -554,7 +576,7 @@ const POOL=(()=>{let ws=[],n=0,inf=0;const q=[],cells=[...document.querySelector
   for(let a=0;a<3;a++){const j=await once(url);if(j!==null)return j;await new Promise(r=>setTimeout(r,300*(a+1)))}
   return null}}})();
 
-function refList(){if(openK||CMPK)return SK;if(cur=="quick"||cur=="admin")return[];if(cur=="calc")return $("cp").value?[$("cs").value]:[];if(cur=="rank")return[$("rs").value];if(cur=="share")return[$("hs").value];return cur=="overall"?SK:[cur]}
+function refList(){if(openK||CMPK)return SK;if(cur=="quick"||cur=="admin"||cur=="cd")return[];if(cur=="calc")return $("cp").value?[$("cs").value]:[];if(cur=="rank")return[$("rs").value];if(cur=="share")return[$("hs").value];return cur=="overall"?SK:[cur]}
 
 function record(skill,res){const h=H(),now=Date.now(),hb=function(x){return Math.floor((x-new Date(x).getTimezoneOffset()*6e4)/HOUR)},db=function(x){return Math.floor((x-new Date(x).getTimezoneOffset()*6e4)/864e5)};
  for(const k in res){const key=hk(skill,k);let a=h[key]||[];const last=a[a.length-1],e=[now,res[k].xp,res[k].rank];
@@ -567,7 +589,7 @@ function record(skill,res){const h=H(),now=Date.now(),hb=function(x){return Math
 async function loadSkills(list){const tot=list.length;if(!tot)return;
  if(ld.tot==0||ld.done>=ld.tot){ld.tot=0;ld.done=0;POOL.reset()}
  ld.tot+=tot;setMsg(`Memuat ${ld.done}/${ld.tot} skill (${POOL.count} loader)...`);loadUI();
- await Promise.all(list.map(async s=>{try{data[s]=await scan(s);record(s,data[s]);detect(s,data[s]);if(s==cur||cur=="rank"||cur=="share")render()}catch(e){}finally{ld.done++;setMsg(ld.done>=ld.tot?"Selesai memuat data":`Memuat ${ld.done}/${ld.tot} skill (${POOL.count} loader)...`);loadUI()}}));
+ await Promise.all(list.map(async s=>{try{data[s]=await scan(s);record(s,data[s]);detect(s,data[s]);if(s=="overall")renAuto();if(s==cur||cur=="rank"||cur=="share")render()}catch(e){}finally{ld.done++;setMsg(ld.done>=ld.tot?"Selesai memuat data":`Memuat ${ld.done}/${ld.tot} skill (${POOL.count} loader)...`);loadUI()}}));
  saveCache();
  setTimeout(()=>{if(ld.done>=ld.tot){ld.tot=0;ld.done=0;loadUI();if(data.t)$("st").textContent="Update: "+data.t.toLocaleTimeString()+" - tab: "+curN()}},700)}
 
@@ -577,7 +599,9 @@ async function scan(skill,list){const want=new Map((list||names()).map(n=>[n.toL
  let szs={};try{szs=JSON.parse(localStorage.sz||"{}")}catch(e){}
  const get=p=>{if(!pages.has(p))pages.set(p,POOL.fetch(`https://www.curseofaros.com/highscores-${skill}.json?p=${p}&lw=${lw}`));return pages.get(p)};
  let size=szs[szk]||0;
- const absorb=(j,p)=>{if(!Array.isArray(j)||!j.length)return;j.forEach((it,k)=>{const key=String(it.name).toLowerCase();if(want.has(key)&&!res[key])res[key]={name:want.get(key),rank:p*size+k+1,xp:Number(it.xp),above:k>0&&j[k-1]?{name:String(j[k-1].name),xp:Number(j[k-1].xp)}:null}})};
+ const tg=skill=="overall"&&!list?renTargets():[];if(skill=="overall"&&!list){RENT=tg;RENC=[]}
+ const absorb=(j,p)=>{if(!Array.isArray(j)||!j.length)return;j.forEach((it,k)=>{const key=String(it.name).toLowerCase();if(want.has(key)){if(!res[key])res[key]={name:want.get(key),rank:p*size+k+1,xp:Number(it.xp),above:k>0&&j[k-1]?{name:String(j[k-1].name),xp:Number(j[k-1].xp)}:null}}
+   else if(tg.length){const xp=Number(it.xp),rkn=p*size+k+1;tg.forEach(function(t){if(xp>=t.lo&&xp<=t.hi&&(t.rank==null||Math.abs(rkn-t.rank)<=300))RENC.push({k:t.k,name:String(it.name),xp:xp,rank:rkn})})}})};
  const miss=()=>[...want.keys()].filter(k=>!res[k]);
  const hint=sz=>{const ps=new Set();miss().forEach(k=>{const r=rk[hk(skill,k)];if(r){const p=Math.floor((r-1)/sz);[p-1,p,p+1].forEach(x=>{if(x>0&&x<MAXP)ps.add(x)})}});return[...ps]};
  const pre=size?hint(size):[];
@@ -614,9 +638,15 @@ function start(){clearInterval(timer);timer=setInterval(refresh,Math.max(10,+$("
    ============================================================ */
 const NAVT=[["calc","\uD83D\uDCDF Calculator"],["rank","\uD83C\uDF96\uFE0F Rangking"],["share","\u2197 Share"]];
 
-function tabs(){$("tabs").innerHTML=SK.map(s=>`<button class="${s==cur?"on":""}" onclick="cur='${s}';tabs();render();refresh()">${s}</button>`).join("");
+const SKEMO={overall:"\uD83C\uDF1F",melee:"\uD83D\uDDE1\uFE0F",magic:"\uD83D\uDD2E",mining:"\u26CF\uFE0F",smithing:"\uD83D\uDD28",woodcutting:"\uD83E\uDE93",crafting:"\uD83D\uDEE0\uFE0F",fishing:"\uD83C\uDFA3",cooking:"\uD83C\uDF73",tailoring:"\uD83E\uDDF6",alchemy:"\u2697\uFE0F"},SKBAD={};
+
+function skIcon(s){const b=s=="overall"||SKBAD[s]?"":liveImgBase();return b?'<img class="ski" src="'+esc(b+s+".png")+'" alt="" decoding="async" onerror="skFb(this,\''+s+'\')">':'<span class="ski e">'+SKEMO[s]+'</span>'}
+
+function skFb(el,s){SKBAD[s]=1;const sp=document.createElement("span");sp.className="ski e";sp.textContent=SKEMO[s];el.replaceWith(sp)}
+
+function tabs(){$("tabs").innerHTML=SK.map(s=>`<button class="${s==cur?"on":""}" onclick="cur='${s}';tabs();render();refresh()">${skIcon(s)}<span>${s}</span></button>`).join("");
  $("drwl").innerHTML=[["evt","\uD83D\uDD14 Notification"],["rank","\uD83C\uDF96\uFE0F Rangking"],["cmp","\u2694\uFE0F Compare"],["calc","\uD83D\uDCDF Calculator"],["share","\u2197 Share"],["log","\uD83D\uDCDC Changelog"],["cus","\uD83D\uDCAC Custom"],["set","\u2699\uFE0F Setting"]].filter(function(t){return (t[0]!="set"&&t[0]!="cus")||(!VIEW&&canEdit())}).map(function(t){const sp=t[1].indexOf(" ");return '<button class="dit'+(cur==t[0]?" on":"")+'" onclick="menuGo(\''+t[0]+'\')"><i>'+t[1].slice(0,sp)+'</i>'+t[1].slice(sp+1)+(t[0]=="evt"?'<b id="bb"></b>':"")+'</button>'}).join("");
- $("hcorner").innerHTML='<button class="cbtn keep'+(cur=="quick"?" on":"")+'" aria-label="Cari pemain" title="Cari pemain" onclick="cur=\'quick\';tabs();render();refresh()">'+MAGSVG+'</button><button class="cbtn adm'+(cur=="admin"?" on":"")+'" aria-label="Login admin" title="'+(AUTH.admin&&!AUTH.open?"Admin (sudah masuk)":"Login admin")+'" onclick="cur=\'admin\';tabs();render();refresh()">'+avatarHtml()+(AUTH.admin&&!AUTH.open?'<i class="ok"></i>':"")+'</button><button class="cbtn keep mn'+(NAVT.some(function(t){return t[0]==cur})?" on":"")+'" aria-label="Menu" title="Menu" onclick="menuOpen()">'+MENUSVG+'</button>';badge();admBadge()}
+ $("hcorner").innerHTML='<button class="cbtn keep cdb'+(cur=="cd"?" on":"")+'" aria-label="Countdown" title="Countdown" onclick="cur=\'cd\';tabs();render()">'+CLOCKSVG+'<span class="cbl">Countdown</span></button><button class="cbtn keep'+(cur=="quick"?" on":"")+'" aria-label="Cari pemain" title="Cari pemain" onclick="cur=\'quick\';tabs();render();refresh()">'+MAGSVG+'</button><button class="cbtn adm'+(cur=="admin"?" on":"")+'" aria-label="Login admin" title="'+(AUTH.admin&&!AUTH.open?"Admin (sudah masuk)":"Login admin")+'" onclick="cur=\'admin\';tabs();render();refresh()">'+avatarHtml()+(AUTH.admin&&!AUTH.open?'<i class="ok"></i>':"")+'</button><button class="cbtn keep mn'+(NAVT.some(function(t){return t[0]==cur})?" on":"")+'" aria-label="Menu" title="Menu" onclick="menuOpen()">'+MENUSVG+'</button>';badge();admBadge()}
 
 function menuOpen(){const b=document.querySelector("#hcorner .mn"),p=document.querySelector("#drw .pn");if(b){const r=b.getBoundingClientRect();p.style.top=Math.round(r.bottom+8)+"px";p.style.right=Math.max(8,Math.round(innerWidth-r.right))+"px"}$("drw").classList.add("on")}
 
@@ -632,8 +662,8 @@ addEventListener("keydown",e=>{if(e.key=="Escape"){if($("sheet").classList.conta
 
 function skeleton(){const r='<tr class="sk"><td><span style="width:24px"></span></td><td><span style="width:120px"></span></td><td><span style="width:46px;margin-left:auto"></span></td><td><span style="width:54px;margin-left:auto"></span></td><td><span style="width:84px;margin-left:auto"></span></td></tr>';return r.repeat(Math.max(names().length,3))}
 
-function render(){const R=range();document.body.classList.toggle("ranged",!!R);document.body.classList.toggle("calcmode",cur=="calc");document.body.classList.toggle("rankmode",cur=="rank");document.body.classList.toggle("sharemode",cur=="share");document.body.classList.toggle("quickmode",cur=="quick");document.body.classList.toggle("adminmode",cur=="admin");
- if(cur=="calc"){calcFill(true);return}if(cur=="admin"){renderAdmin();return}if(cur=="quick")return;if(cur=="rank"){renderRank();return}if(cur=="share"){renderShare();return}
+function render(){const R=range();document.body.classList.toggle("ranged",!!R);document.body.classList.toggle("calcmode",cur=="calc");document.body.classList.toggle("rankmode",cur=="rank");document.body.classList.toggle("sharemode",cur=="share");document.body.classList.toggle("quickmode",cur=="quick");document.body.classList.toggle("adminmode",cur=="admin");document.body.classList.toggle("cdmode",cur=="cd");
+ if(cur=="cd"){cdTick();return}if(cur=="calc"){calcFill(true);return}if(cur=="admin"){renderAdmin();return}if(cur=="quick")return;if(cur=="rank"){renderRank();return}if(cur=="share"){renderShare();return}
  if(!data[cur]){$("tb").innerHTML=skeleton();$("tlv").textContent="-";$("tot").textContent="-";$("sb").innerHTML="";return}
  const rows=rowsOf(cur);let tx=0,tl=0,miss=false;
  $("tb").innerHTML=rows.map((r,i)=>{tx+=r.xp||0;if(r.lv==null){if(r.xp!=null)miss=true}else tl+=r.lv;
@@ -649,6 +679,7 @@ document.addEventListener("click",e=>{const n=e.target.closest(".nm");if(n)showP
 
 /* --- Profil (foto dari perangkat, tersimpan lokal) --- */
 const MENUSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+const CLOCKSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
 const MAGSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
 
 const PSVG='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';
@@ -708,6 +739,120 @@ function pavLoadFile(inp){const f=inp.files&&inp.files[0];inp.value="";const m=$
 function pavDel(k){if(!canEdit())return;pavPut(k,"");pavRender();$("pavmsg").textContent="Foto dihapus dari perangkat ini."}
 
 function pavDl(){const s=JSON.stringify(pavAll(),null,1),m=$("pavmsg");if(s=="{}"){m.textContent="Belum ada foto pemain.";return}dl("avatars.json","application/json",s);m.textContent="avatars.json diunduh. Unggah ke root repositori."}
+
+/* --- Ganti nama pemain: riwayat XP dan gain dipindah ke nama baru (manual atau otomatis) --- */
+let ALS_R={},ALS_MAP={},ALS_DISP={},ALS_N=0,RENT=[],RENC=[],renBusy=false;
+
+function alsLocal(){try{const o=JSON.parse(localStorage.als||"{}");return o&&typeof o=="object"?o:{}}catch(e){return{}}}
+
+function alsFinal(k,o){let x=k,n=0;while(o[x]&&n++<20){x=o[x];if(x===k)return k}return x}
+
+function alsRefresh(){const o={},d={};[ALS_R,alsLocal()].forEach(function(s){for(const k in s){if(typeof s[k]!="string")continue;const a=String(k).toLowerCase().trim(),v=String(s[k]).trim(),b=v.toLowerCase();if(a&&b&&a!==b&&a.length<=40&&b.length<=40){o[a]=b;d[b]=v}}});
+ const f={};Object.keys(o).forEach(function(a){const b=alsFinal(a,o);if(b!==a)f[a]=b});
+ const before=JSON.stringify(ALS_MAP)+JSON.stringify(ALS_DISP);ALS_MAP=f;ALS_DISP=d;ALS_N=Object.keys(f).length;return before!==JSON.stringify(ALS_MAP)+JSON.stringify(ALS_DISP)}
+
+function alsMergeArr(a,b){const mp=new Map();a.concat(b).forEach(function(x){mp.set(x[0],x)});return Array.from(mp.values()).sort(function(x,y){return x[0]-y[0]})}
+
+function alsMove(map){let moved=0;const RE=/^(lw|n)\|(\w+)\|(.*)$/;
+ const h=H();Object.keys(h).forEach(function(key){const q=key.match(RE);if(q&&map[q[3]]){const nk=q[1]+"|"+q[2]+"|"+map[q[3]];h[nk]=alsMergeArr(h[nk]||[],h[key]);delete h[key];moved++}});
+ if(moved)try{localStorage.hist=JSON.stringify(h)}catch(e){}
+ ["rk","snap"].forEach(function(st){let o={},ch=false;try{o=JSON.parse(localStorage[st]||"{}")}catch(e){}
+  Object.keys(o).forEach(function(key){const q=key.match(RE);if(q&&map[q[3]]){const nk=q[1]+"|"+q[2]+"|"+map[q[3]];if(o[nk]==null)o[nk]=o[key];delete o[key];ch=true}});
+  if(ch)try{localStorage[st]=JSON.stringify(o)}catch(e){}});
+ const pv=pavLocal();let pc=false;Object.keys(map).forEach(function(a){if(pv[a]){if(!pv[map[a]])pv[map[a]]=pv[a];delete pv[a];pc=true;delete PAVIMG[a]}});
+ if(pc)try{localStorage.pav=JSON.stringify(pv)}catch(e){}
+ return moved}
+
+function alsApply(){alsRefresh();return ALS_N?alsMove(ALS_MAP):0}
+
+async function alsLoadRemote(){try{const r=await fetch("aliases.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json(),o={};let n=0;
+ for(const k in j){if(n>=200)break;if(typeof j[k]=="string"){o[String(k).toLowerCase().slice(0,40)]=j[k].slice(0,40);n++}}
+ ALS_R=o;const was=JSON.stringify(ALS_MAP)+JSON.stringify(ALS_DISP);alsApply();
+ if(was!==JSON.stringify(ALS_MAP)+JSON.stringify(ALS_DISP)){const t=setInterval(function(){if(!busy){clearInterval(t);data={};cmpOpts();render();refresh()}},250)}renRender()}catch(e){}}
+
+function alsInit(){alsApply();alsLoadRemote()}
+
+function alsJson(){const o={};Object.keys(ALS_MAP).forEach(function(a){o[a]=ALS_DISP[ALS_MAP[a]]||ALS_MAP[a]});return JSON.stringify(o,null,1)}
+
+function alsDl(){const s=alsJson(),m=$("renmsg");if(s=="{}"){m.textContent="Belum ada catatan ganti nama.";return}dl("aliases.json","application/json",s);m.textContent="aliases.json diunduh. Unggah ke root repositori."}
+
+function alsCopy(){const s=alsJson(),m=$("renmsg");if(s=="{}"){m.textContent="Belum ada catatan ganti nama.";return}
+ const ok=function(){m.textContent="aliases.json disalin. Tempel ke file aliases.json di root repositori lalu commit."};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,alsDl);else alsDl()}
+
+function renCore(old,nw){const a=old.toLowerCase(),b=nw.toLowerCase(),list=names(),exists=a!==b&&list.some(function(x){return x.toLowerCase()==b});let moved=0;
+ if(a!==b){moved=alsMove({[a]:b});const o=alsLocal();Object.keys(o).forEach(function(k){if(String(o[k]).toLowerCase()==a)o[k]=nw});o[a]=nw;try{localStorage.als=JSON.stringify(o)}catch(e){}alsRefresh();
+  const ev=evList();let ec=false;ev.forEach(function(e){if(String(e.n).toLowerCase()==a){e.n=nw;ec=true}});if(ec)try{localStorage.evs=JSON.stringify(ev)}catch(e){}
+  SK.forEach(function(s){if(data[s])delete data[s][a]})}
+ const out=[];let done=false;list.forEach(function(x){const l=x.toLowerCase();if(l==a){if(!exists&&!done){out.push(nw);done=true}}else out.push(x)});
+ $("names").value=out.join("\n");cnt();return moved}
+
+function renLog(o,n,auto,xp){let l=[];try{l=JSON.parse(localStorage.renlog||"[]")}catch(e){}l.unshift({t:Date.now(),o:o,n:n,a:!!auto,x:xp||null});try{localStorage.renlog=JSON.stringify(l.slice(0,30))}catch(e){}}
+
+function renSaveLater(){const t=setInterval(function(){if(!busy){clearInterval(t);saveCfg();renOpts();renRender()}},300)}
+
+function renOpts(){const s=$("renold");if(!s)return;const cur=s.value;s.innerHTML=names().map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join("");if(cur)s.value=cur;renInfo();
+ const c=$("renauto");if(c)c.checked=renAutoOn()}
+
+function renInfo(){const el=$("reninfo"),n=$("renold")&&$("renold").value;if(!el)return;if(!n){el.textContent="";return}
+ const a=H()[hk("overall",n.toLowerCase())]||[],r=(data.overall||{})[n.toLowerCase()];
+ el.textContent=a.length?"Riwayat: "+a.length+" catatan sejak "+new Date(a[0][0]).toLocaleDateString("id-ID")+". XP terakhir "+fmt(a[a.length-1][1])+(a[a.length-1][2]?" (rank #"+a[a.length-1][2]+")":"")+(r?"":". Nama ini tidak ditemukan di highscore saat ini.")
+  :"Belum ada riwayat XP untuk nama ini di perangkat ini."}
+
+function renRender(){const el=$("renlist");if(!el)return;let sg=[],lg=[];try{sg=JSON.parse(localStorage.rensg||"[]")}catch(e){}try{lg=JSON.parse(localStorage.renlog||"[]")}catch(e){}
+ const o=alsLocal(),ks=Object.keys(o);
+ const sgH=sg.length?'<div class="lab" style="margin-top:10px"><span>Kemungkinan ganti nama</span></div>'+sg.map(function(x,i){return '<div class="cwr"><span class="cwn">'+esc(x.o)+' (XP terakhir '+fmt(x.x)+')</span>'+x.c.map(function(c,j){return '<button class="a" data-i="'+i+'" data-j="'+j+'" onclick="renPick(this.dataset.i,this.dataset.j)">\u2192 '+esc(c.n)+' (rank #'+c.r+', XP '+fmtC(c.xp)+')</button>'}).join("")+'<button class="a danger" data-i="'+i+'" onclick="renSgDel(this.dataset.i)">Abaikan</button></div>'}).join(""):"";
+ const lgH=lg.length?'<div class="lab" style="margin-top:10px"><span>Riwayat ganti nama</span></div><div class="s">'+lg.slice(0,8).map(function(x){return new Date(x.t).toLocaleDateString("id-ID",{day:"numeric",month:"short"})+": "+esc(x.o)+" \u2192 "+esc(x.n)+(x.a?" (otomatis)":" (manual)")}).join("<br>")+'</div>':"";
+ el.innerHTML=sgH+lgH+'<div class="lab" style="margin-top:10px"><span>Catatan alias (aliases.json)</span></div>'+(ks.length?ks.map(function(a){return '<div class="cwr"><span class="cwn">'+esc(a)+' \u2192 '+esc(o[a])+'</span><button class="a danger" data-k="'+esc(a)+'" onclick="renDel(this.dataset.k)">Hapus catatan</button></div>'}).join(""):'<div class="s">Belum ada catatan ganti nama.</div>')}
+
+function renDel(a){if(VIEW||!canEdit())return;const o=alsLocal();delete o[a];try{localStorage.als=JSON.stringify(o)}catch(e){}alsRefresh();renRender()}
+
+function renGo(){if(VIEW||!canEdit())return;const msg=$("renmsg"),old=$("renold").value,nw=$("rennew").value.trim().replace(/\s+/g," ");
+ if(!old){msg.textContent="Pilih nama lama dulu.";return}
+ if(!nw||nw.length>40){msg.textContent="Isi nama baru (maksimal 40 huruf).";return}
+ const exists=old.toLowerCase()!=nw.toLowerCase()&&names().some(function(x){return x.toLowerCase()==nw.toLowerCase()});
+ if(!confirm('Transfer riwayat XP dan gain dari "'+old+'" ke "'+nw+'"?'+(exists?'\n\nNama baru sudah ada di daftar. Riwayat akan digabung dan nama lama dihapus dari daftar.':'\n\nNama lama diganti nama baru di daftar pemain.')))return;
+ const moved=renCore(old,nw);if(old.toLowerCase()!=nw.toLowerCase())renLog(old,nw,false);$("rennew").value="";renSaveLater();
+ msg.textContent=old.toLowerCase()==nw.toLowerCase()?"Penulisan nama diperbarui.":"Selesai: "+moved+" seri riwayat dipindahkan ke "+nw+". Salin aliases.json ke repositori agar pengunjung dan GitHub Actions ikut memindahkan riwayat."}
+
+function renPick(i,j){if(VIEW||!canEdit())return;let sg=[];try{sg=JSON.parse(localStorage.rensg||"[]")}catch(e){}const x=sg[+i],c=x&&x.c[+j];if(!c)return;
+ if(!confirm('Pindahkan riwayat "'+x.o+'" ke "'+c.n+'" (rank #'+c.r+', XP '+fmt(c.xp)+')?'))return;
+ const moved=renCore(x.o,c.n);renLog(x.o,c.n,false,x.x);sg.splice(+i,1);try{localStorage.rensg=JSON.stringify(sg)}catch(e){}renSaveLater();$("renmsg").textContent="Selesai: "+moved+" seri riwayat dipindahkan ke "+c.n+"."}
+
+function renSgDel(i){let sg=[];try{sg=JSON.parse(localStorage.rensg||"[]")}catch(e){}sg.splice(+i,1);try{localStorage.rensg=JSON.stringify(sg)}catch(e){}renRender()}
+
+function renAutoOn(){return localStorage.renauto!=="0"}
+
+function renAutoSet(){try{localStorage.renauto=$("renauto").checked?"1":"0"}catch(e){}}
+
+function renTargets(){if(VIEW||!canEdit()||!renAutoOn()||!data.overall||!Object.keys(data.overall).length)return[];
+ const h=H(),out=[],now=Date.now();
+ names().forEach(function(n){const k=n.toLowerCase();if(data.overall[k])return;const a=h[hk("overall",k)]||[];if(!a.length)return;
+  const L=a[a.length-1],x=L[1],g7=pair("overall",k,{from:L[0]-7*864e5,to:L[0]}),per=g7?Math.max(0,g7.e-g7.s)/7:0,days=Math.max(0,(now-L[0])/864e5);
+  out.push({k:k,n:n,xp:x,rank:L[2]||null,lo:x,hi:Math.min(x*1.05,x+Math.max(5000,per*(days+1)*3)),t:L[0]})});
+ return out}
+
+function renSuggest(t,list){let sg=[];try{sg=JSON.parse(localStorage.rensg||"[]")}catch(e){}
+ const c=list.slice(0,5).map(function(x){return{n:x.name,xp:x.xp,r:x.rank}}),old=sg.find(function(x){return x.k==t.k}),sig=JSON.stringify(c);
+ sg=sg.filter(function(x){return x.k!=t.k});sg.unshift({k:t.k,o:t.n,x:t.xp,c:c,t:Date.now()});try{localStorage.rensg=JSON.stringify(sg.slice(0,10))}catch(e){}
+ if(!old||JSON.stringify(old.c)!==sig)note("\uD83D\uDD0E Kemungkinan "+t.n+" ganti nama. Buka Setting > Pemain untuk memilih.");renRender()}
+
+async function renVerify(t,c){const lw=$("lw").checked?1:0,h=H();let szs={};try{szs=JSON.parse(localStorage.sz||"{}")}catch(e){}let good=0;
+ const sks=SK.slice(1).map(function(s){const a=h[hk(s,t.k)]||[],L=a[a.length-1];return L?{s:s,xp:L[1],rank:L[2]}:null}).filter(Boolean).sort(function(a,b){return b.xp-a.xp}).slice(0,4);
+ for(const q of sks){const sz=szs[lw+"|"+q.s]||0;if(!q.rank||!sz)continue;const p=Math.floor((q.rank-1)/sz);
+  const pg=await Promise.all([p-1,p,p+1].filter(function(x){return x>=0&&x<MAXP}).map(function(x){return Promise.resolve(POOL.fetch("https://www.curseofaros.com/highscores-"+q.s+".json?p="+x+"&lw="+lw)).catch(function(){return null})}));
+  let hit=null;pg.forEach(function(j){if(Array.isArray(j))j.forEach(function(it){if(String(it.name).toLowerCase()==c.name.toLowerCase())hit=Number(it.xp)})});
+  if(hit!=null){if(hit<q.xp)return -1;if(hit<=q.xp*1.05+5000)good++}}
+ return good}
+
+async function renAuto(){if(renBusy||!RENT.length)return;renBusy=true;const T=RENT,C=RENC;RENT=[];RENC=[];
+ try{const by={};C.forEach(function(c){(by[c.k]=by[c.k]||new Map()).set(c.name.toLowerCase(),c)});
+  for(const t of T){if((data.overall||{})[t.k])continue;const mp=by[t.k];if(!mp||!mp.size)continue;let list=Array.from(mp.values());
+   const ex=list.filter(function(c){return c.xp===t.xp});if(ex.length==1)list=ex;
+   if(list.length!==1){renSuggest(t,list);continue}
+   const c=list[0],v=await renVerify(t,c);if(v<0)continue;
+   if(v>=2||(c.xp===t.xp&&v>=0)){renCore(t.n,c.name);renLog(t.n,c.name,true,t.xp);note("\uD83D\uDD01 Ganti nama terdeteksi: "+t.n+" \u2192 "+c.name+". Riwayat XP dipindahkan.");renSaveLater()}
+   else renSuggest(t,[c])}}
+ finally{renBusy=false}}
 
 function pavCopy(){const s=JSON.stringify(pavAll()),m=$("pavmsg");if(s=="{}"){m.textContent="Belum ada foto pemain.";return}
  const ok=function(){m.textContent="avatars.json disalin ("+Math.round(s.length/1024)+" KB). Tempel ke file avatars.json di repositori lalu commit."};
@@ -837,7 +982,7 @@ function cnt(){$("cnt").textContent=names().length+" pemain"}
 
 function setPane(i){[...$("seg").children].forEach((b,j)=>b.classList.toggle("on",j==i));for(let j=0;j<5;j++)$("p"+j).classList.toggle("on",j==i)}
 
-function openSet(){if(VIEW||!canEdit())return;cnt();$("ivv").textContent=$("iv").value+" dtk";$("sheet").classList.remove("cmponly");document.querySelector("#sheet .sh-h b").textContent="Setting";setPane(0);$("sheet").classList.add("on")}
+function openSet(){if(VIEW||!canEdit())return;cnt();renOpts();renRender();$("ivv").textContent=$("iv").value+" dtk";$("sheet").classList.remove("cmponly");document.querySelector("#sheet .sh-h b").textContent="Setting";setPane(0);$("sheet").classList.add("on")}
 
 function openCmp(){cmpOpts();$("sheet").classList.add("cmponly");document.querySelector("#sheet .sh-h b").textContent="Compare pemain";setPane(4);$("sheet").classList.add("on")}
 
@@ -873,7 +1018,7 @@ function loadCfg(){const c=VIEW?{names:VIEW.n,lw:VIEW.l,iv:60}:(!canEdit()&&AUTH
 
 function saveCfg(){if(VIEW||!canEdit())return;localStorage.cfg=JSON.stringify({names:names(),iv:+$("iv").value,lw:$("lw").checked});data={};cmpOpts();start();render();refresh()}
 
-function initPrefs(){pavLoadRemote();liveLoad();wlInit();try{localStorage.removeItem("ach");localStorage.removeItem("cach")}catch(e){}$("clv").textContent="Versi v"+APPV+". Lihat daftar pembaruan aplikasi.";tplLoad();whLoad();presetRefresh();$("nt").checked=ntOn();["d","w","m"].forEach(function(k){$(k+"son").checked=localStorage[k+"off"]!=="1"});badge()}
+function initPrefs(){alsInit();pavLoadRemote();liveLoad();wlInit();try{localStorage.removeItem("ach");localStorage.removeItem("cach")}catch(e){}$("clv").textContent="Versi v"+APPV+". Lihat daftar pembaruan aplikasi.";tplLoad();whLoad();presetRefresh();$("nt").checked=ntOn();["d","w","m","y"].forEach(function(k){$(k+"son").checked=localStorage[k+"off"]!=="1"});badge()}
 
 /* --- Jaga layar tetap menyala (Screen Wake Lock) --- */
 let wlSent=null;
@@ -986,10 +1131,10 @@ function csvLines(skill,R){const rows=rowsOf(skill);const o=[];const q=a=>a.map(
 
 const HEAD=["Waktu","Skill","Rentang","Urutan","Nama","Level awal","Level akhir","Rank","XP awal","XP akhir","Selisih","Catatan"];
 
-function exportCsv(){if(cur=="calc"||cur=="rank"||cur=="share"||cur=="quick"||cur=="admin"){$("emsg").textContent="Pilih tab skill untuk export.";return}if(!data[cur]){$("emsg").textContent="Data belum dimuat.";return}
+function exportCsv(){if(cur=="calc"||cur=="rank"||cur=="share"||cur=="quick"||cur=="admin"||cur=="cd"){$("emsg").textContent="Pilih tab skill untuk export.";return}if(!data[cur]){$("emsg").textContent="Data belum dimuat.";return}
  dl(fname(cur,"csv"),"text/csv",[HEAD.map(csvq).join(","),...csvLines(cur,range())].join("\r\n"))}
 
-function exportTxt(){if(cur=="calc"||cur=="rank"||cur=="share"||cur=="quick"||cur=="admin"){$("emsg").textContent="Pilih tab skill untuk export.";return}if(!data[cur]){$("emsg").textContent="Data belum dimuat.";return}
+function exportTxt(){if(cur=="calc"||cur=="rank"||cur=="share"||cur=="quick"||cur=="admin"||cur=="cd"){$("emsg").textContent="Pilih tab skill untuk export.";return}if(!data[cur]){$("emsg").textContent="Data belum dimuat.";return}
  const R=range(),rows=rowsOf(cur),L=["CURSE OF AROS - XP STATEMENT",`Waktu  : ${stamp()}`,`Skill  : ${cur}`];
  if(R){L.push(`Rentang: ${rangeLabel(R)}`,"","#  Nama                      Lv        Rank     XP awal        XP akhir       Selisih");
   rows.forEach((r,i)=>L.push(`${String(i+1).padEnd(3)}${r.name.padEnd(26)}${String(lvR(r)).padEnd(10)}${(r.rank?"#"+r.rank:"-").padEnd(9)}${fmt(r.xs).padEnd(15)}${fmt(r.xe).padEnd(15)}${r.gain==null?"-":"+"+fmt(r.gain)}${r.approx?" *":""}`));
@@ -1007,6 +1152,24 @@ async function exportAll(){$("emsg").textContent="Mengambil semua skill...";
 function printIt(){document.body.classList.toggle("pst",!!range());window.print()}
 
 addEventListener("afterprint",()=>{document.body.classList.remove("pp","pst");if(LIGHT){LIGHT=false;if(CM)drawCharts()}});
+
+function yearStart(off){const d=new Date(dayStart(Date.now()));return new Date(d.getFullYear()+off,0,1,RESET_H).getTime()}
+
+const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+
+function yearMonths(yr){const now=Date.now(),out=[];
+ for(let mo=0;mo<12;mo++){const from=new Date(yr,mo,1,RESET_H).getTime(),to=new Date(yr,mo+1,1,RESET_H).getTime();
+  if(from>now){out.push({m:mo,g:null});continue}
+  const R={from:from,to:Math.min(to,now)};let g=0,ok=false,ap=false,top=null;
+  names().forEach(function(n){const q=pair("overall",n.toLowerCase(),R);if(q&&!(q.approx&&q.e===q.s)){ok=true;if(q.approx)ap=true;const v=Math.max(0,q.e-q.s);g+=v;if(!top||v>top.g)top={n:n,g:v}}});
+  out.push({m:mo,g:ok?g:null,ap:ap,top:top&&top.g>0?top:null})}
+ return out}
+
+function monthsBlock(yr,title){const ms=yearMonths(yr),ok=ms.filter(function(x){return x.g!=null}),hd='<div class="lab" style="margin-top:12px"><span>'+title+'</span></div>';
+ if(!ok.length)return hd+'<div class="s">Belum ada riwayat pada tahun '+yr+'.</div>';
+ const mx=Math.max(1,Math.max.apply(null,ok.map(function(x){return x.g}))),best=ok.slice().sort(function(a,b){return b.g-a.g})[0],tot=ok.reduce(function(a,x){return a+x.g},0);
+ return hd+'<div class="w"><table><thead><tr><th style="text-align:left">Bulan</th><th>Gain</th><th>Pemain teratas</th></tr></thead><tbody>'+ms.map(function(x){return '<tr><td style="text-align:left">'+BLN[x.m]+'</td><td>'+(x.g==null?'-':'<span class="g">+'+fmt(x.g)+'</span>'+(x.ap?' *':'')+'<span class="bar"><i style="width:'+Math.round(x.g/mx*100)+'%"></i></span>')+'</td><td style="text-align:left">'+(x.top?esc(x.top.n)+' (+'+fmt(x.top.g)+')':'-')+'</td></tr>'}).join("")+'</tbody></table></div>'
+ +'<div class="s">Total +'+fmt(tot)+' | Bulan tersibuk: '+BLN[best.m]+' (+'+fmt(best.g)+')'+(ok.some(function(x){return x.ap})?' | * nilai awal diperkirakan':'')+'</div>'}
 
 function periods(){const d=new Date(dayStart(Date.now()));
  const w=new Date(d);w.setDate(d.getDate()-((d.getDay()+6)%7));return[+d,+w,+new Date(d.getFullYear(),d.getMonth(),1,RESET_H)]}
@@ -1357,10 +1520,10 @@ function calcFill(load){const k=$("cp").value,s=$("cs").value;
    11. PERINGKAT GAIN & PEMAIN TIDAK AKTIF
    Papan peringkat gain per periode dan daftar pemain tidak aktif.
    ============================================================ */
-const PERIODS=[["0","Hari ini"],["5","Kemarin"],["1","Minggu ini"],["3","7 hari terakhir"],["2","Bulan ini"],["4","30 hari terakhir"]];
+const PERIODS=[["0","Hari ini"],["5","Kemarin"],["1","Minggu ini"],["3","7 hari terakhir"],["2","Bulan ini"],["4","30 hari terakhir"],["6","Tahun ini"],["7","Tahun lalu"]];
 
 function periodRange(p){const now=Date.now(),d0=dayStart(now),per=periods();
- if(p=="0")return{from:d0,to:now};if(p=="5")return{from:d0-864e5,to:d0};if(p=="1")return{from:per[1],to:now};if(p=="2")return{from:per[2],to:now};if(p=="3")return{from:now-7*864e5,to:now};if(p=="4")return{from:now-30*864e5,to:now};return null}
+ if(p=="0")return{from:d0,to:now};if(p=="5")return{from:d0-864e5,to:d0};if(p=="1")return{from:per[1],to:now};if(p=="2")return{from:per[2],to:now};if(p=="6")return{from:yearStart(0),to:now};if(p=="7")return{from:yearStart(-1),to:yearStart(0)};if(p=="3")return{from:now-7*864e5,to:now};if(p=="4")return{from:now-30*864e5,to:now};return null}
 
 function perLabel(p){const f=PERIODS.find(function(x){return x[0]==p});return f?f[1]:""}
 
@@ -1537,6 +1700,7 @@ const sumQ=[];
 function sumWindow(kind){const now=Date.now(),d0=dayStart(now),dd=new Date(d0);
  if(kind=="d"){const ps=d0-864e5;return{cur:{from:d0,to:now},prev:{from:ps,to:d0},curL:"Hari ini",prevL:"Kemarin",key:ymd(dd),lab:new Date(ps).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"})+" (pukul "+String(RESET_H).padStart(2,"0")+".00 s/d "+String(RESET_H).padStart(2,"0")+".00)",title:"Ringkasan harian"}}
  if(kind=="w"){const ws=d0-((dd.getDay()+6)%7)*864e5,ps=ws-7*864e5;return{cur:{from:ws,to:now},prev:{from:ps,to:ws},curL:"Minggu ini",prevL:"Minggu lalu",key:ymd(new Date(ws)),lab:fmtD(ps)+" - "+fmtD(ws-864e5),title:"Ringkasan mingguan"}}
+ if(kind=="y"){const y=dd.getFullYear(),ys=new Date(y,0,1,RESET_H).getTime(),ps=new Date(y-1,0,1,RESET_H).getTime(),hh=String(RESET_H).padStart(2,"0");return{cur:{from:ys,to:now},prev:{from:ps,to:ys},curL:"Tahun ini",prevL:"Tahun lalu",key:String(y),lab:"Tahun "+(y-1)+" (1 Jan "+(y-1)+" pukul "+hh+".00 s/d 1 Jan "+y+" pukul "+hh+".00)",title:"Laporan tahunan",yr:y-1}}
  const ms=new Date(dd.getFullYear(),dd.getMonth(),1,RESET_H).getTime(),ps=new Date(dd.getFullYear(),dd.getMonth()-1,1,RESET_H).getTime();
  return{cur:{from:ms,to:now},prev:{from:ps,to:ms},curL:"Bulan ini",prevL:"Bulan lalu",key:ymd(new Date(ms)).slice(0,7),lab:new Date(ps).toLocaleDateString("id-ID",{month:"long",year:"numeric"}),title:"Ringkasan bulanan"}}
 
@@ -1546,7 +1710,7 @@ function skillBlock(title,list,max){const hd='<div class="lab" style="margin-top
  if(!list.length)return hd+'<div class="s">Belum ada riwayat skill pada periode ini. Riwayat skill terisi saat tab overall atau tab skill dibuka.</div>';
  const mx=list[0].g;return hd+'<div class="w"><table><thead><tr><th>#</th><th>Skill</th><th>Gain</th><th>Pemain terbanyak</th></tr></thead><tbody>'+list.slice(0,max).map(function(x,i){return '<tr><td>'+no(i)+'</td><td style="text-transform:capitalize">'+x.s+'</td><td><span class="g">+'+fmt(x.g)+'</span><span class="bar"><i style="width:'+Math.round(x.g/mx*100)+'%"></i></span></td><td style="text-align:left">'+(x.top?esc(x.top.n)+' (+'+fmt(x.top.g)+')':'-')+'</td></tr>'}).join("")+'</tbody></table></div>'}
 
-function sumNav(k){const b=function(c,t){return '<button class="a"'+(c==k?' style="border-color:var(--ac)"':'')+' onclick="showSummary(\''+c+'\')">'+t+'</button>'};return '<div class="noprint mx">'+b("d","Harian")+b("w","Mingguan")+b("m","Bulanan")+' <button class="a" onclick="whSend(\''+k+'\')">Kirim ke Discord</button></div>'}
+function sumNav(k){const b=function(c,t){return '<button class="a"'+(c==k?' style="border-color:var(--ac)"':'')+' onclick="showSummary(\''+c+'\')">'+t+'</button>'};return '<div class="noprint mx">'+b("d","Harian")+b("w","Mingguan")+b("m","Bulanan")+b("y","Tahunan")+' <button class="a" onclick="whSend(\''+k+'\')">Kirim ke Discord</button></div>'}
 
 function periodSummary(kind,force){const W=sumWindow(kind);if(!force&&(localStorage[kind+"sum"]===W.key||localStorage[kind+"off"]==="1"))return false;
  let ap=false;const rows=names().map(function(n){const k=n.toLowerCase(),a=pair("overall",k,W.prev),b=pair("overall",k,W.cur);if(a&&a.approx)ap=true;return{n:n,y:a?Math.max(0,a.e-a.s):null,t:b?Math.max(0,b.e-b.s):null}});
@@ -1559,7 +1723,7 @@ function periodSummary(kind,force){const W=sumWindow(kind);if(!force&&(localStor
  $("mc").innerHTML='<div class="mh"><b>'+W.title+'</b><button class="a noprint" onclick="closeP()">Tutup</button></div>'+sumNav(kind)+'<div class="s">'+W.prevL+': '+W.lab+'</div>'
  +'<div class="cards"><div class="c"><span>Total gain '+W.prevL.toLowerCase()+'</span><b>+'+fmt(ty)+'</b></div><div class="c"><span>Gain terbanyak</span><b style="font-size:14px">'+(top?esc(top.n)+' (+'+fmt(top.y)+')':'-')+'</b></div><div class="c"><span>Naik level</span><b>'+evs.length+'</b></div><div class="c"><span>Gain '+W.curL.toLowerCase()+'</span><b>+'+fmt(tt)+'</b></div></div>'
  +'<div class="w"><table><thead><tr><th>#</th><th>Nama</th><th>'+W.prevL+'</th><th>'+W.curL+'</th></tr></thead><tbody>'+rows.map(function(r,i){return '<tr><td>'+no(i)+'</td><td>'+esc(r.n)+'</td><td>'+(r.y==null?'-':'<span class="g">+'+fmt(r.y)+'</span>')+'</td><td>'+(r.t==null?'-':'<span class="g">+'+fmt(r.t)+'</span>')+'</td></tr>'}).join("")+'</tbody></table></div>'
- +skillBlock('Skill dengan gain terbanyak - '+W.prevL,skL,5)+skillBlock('Skill dengan gain terbanyak - '+W.curL,skC,3)
+ +(kind=="y"?monthsBlock(W.yr,'Gain per bulan - '+W.yr)+(yearMonths(W.yr+1).some(function(x){return x.g!=null})?monthsBlock(W.yr+1,'Gain per bulan - '+(W.yr+1)+' (sejauh ini)'):''):'')+skillBlock('Skill dengan gain terbanyak - '+W.prevL,skL,5)+skillBlock('Skill dengan gain terbanyak - '+W.curL,skC,3)
  +(evs.length?'<div class="lab" style="margin-top:12px"><span>Naik level</span></div><div class="s">'+evs.slice(0,10).map(function(e){return esc(e.n)+': '+e.s+' Lv '+e.a+' > '+e.b}).join('<br>')+'</div>':'')
  +'<div class="s" style="margin-top:10px">Data berasal dari riwayat XP di perangkat ini, jadi kosong untuk hari saat aplikasi tidak dibuka.'+(ap?' Sebagian nilai awal diperkirakan dari catatan pertama yang tersedia.':'')+'</div>';
  return true}
@@ -1568,7 +1732,7 @@ function showSummary(k){periodSummary(k,true)}
 
 function nextSummary(){if($("md").classList.contains("on"))return;while(sumQ.length){if(periodSummary(sumQ.shift(),false))return}}
 
-function runSummaries(){autoWebhook();sumQ.length=0;sumQ.push("m","w","d");nextSummary()}
+function runSummaries(){autoWebhook();sumQ.length=0;sumQ.push("y","m","w","d");nextSummary()}
 
 /* ============================================================
    16. WEBHOOK DISCORD
@@ -1630,14 +1794,37 @@ async function cwSend(){if(!cwOk())return;const ws=cwList().filter(function(w){r
  for(const w of ws){const r=await cwPost(w,body);const row=document.createElement("div");row.className=r.ok?"cwok":"cwno";row.textContent=(r.ok?"\u2713 Terkirim: ":"\u2717 Gagal (kode "+r.s+"): ")+w.n;res.appendChild(row);if(r.ok)ok++;await sleep(300)}
  note(ok==ws.length?"Pesan terkirim ke "+ok+" webhook.":ok+" dari "+ws.length+" webhook berhasil.");cwDraft()}
 
-function whCfg(){try{return Object.assign({u:"",d:false,w:false,m:false},JSON.parse(localStorage.wh||"{}"))}catch(e){return{u:"",d:false,w:false,m:false}}}
+/* --- Hitung mundur reset harian, mingguan, bulanan --- */
+function resetTimes(now){const d0=dayStart(now),d=new Date(d0),w=new Date(d);w.setDate(d.getDate()-((d.getDay()+6)%7)+7);return{d:d0+864e5,w:+w,m:+new Date(d.getFullYear(),d.getMonth()+1,1,RESET_H),y:+new Date(d.getFullYear()+1,0,1,RESET_H)}}
+
+function fmtCd(ms){const s=Math.max(0,Math.floor(ms/1000)),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60),se=s%60,p=function(n){return String(n).padStart(2,"0")};return (dd?dd+" hr ":"")+p(h)+":"+p(mi)+":"+p(se)}
+
+const cdT={},CDL=[["d","Harian"],["w","Mingguan"],["m","Bulanan"],["y","Tahunan"]];
+
+function cdFire(k){const c=$("cd_"+k);const nm=({d:"harian",w:"mingguan",m:"bulanan",y:"tahunan"})[k];note("\uD83D\uDD14 Reset "+nm+" baru saja terjadi.");if(!c)return;c.classList.add("boom");c.querySelector("b").textContent="\u2728 RESET!";
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&c.animate){for(let i=0;i<14;i++){const p=document.createElement("i"),a=Math.PI*2*i/14,r=42+Math.random()*34;p.className="cdp";p.textContent=["\u2728","\u2B50","\uD83C\uDF89"][i%3];c.appendChild(p);
+  p.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},{transform:"translate(-50%,-50%) translate("+Math.cos(a)*r+"px,"+Math.sin(a)*r+"px) scale(1.1)",opacity:0}],{duration:1100+Math.random()*500,easing:"ease-out"}).onfinish=function(){p.remove()}}}
+ setTimeout(function(){c.classList.remove("boom");cdTick()},6000)}
+
+function cdTick(){const el=$("cdw");if(!el||document.hidden&&el.firstChild)return;const now=Date.now(),r=resetTimes(now),per=periods(),st={d:per[0],w:per[1],m:per[2],y:yearStart(0)};
+ if(!el.firstChild)el.innerHTML=CDL.map(function(l){return '<div class="cdk" id="cd_'+l[0]+'" role="button" tabindex="0" onclick="cdInfo(\''+l[0]+'\')"><em>RESET '+l[1].toUpperCase()+'</em><b></b><small></small><div class="pb"><i></i></div></div>'}).join("");
+ CDL.forEach(function(l){const k=l[0],old=cdT[k];if(old&&old!==r[k]&&now-old<15000)cdFire(k);cdT[k]=r[k]});
+ CDL.forEach(function(l){const k=l[0],c=$("cd_"+k),ms=r[k]-now;if(!c.classList.contains("boom"))c.querySelector("b").textContent=fmtCd(ms);
+  if(c.dataset.t!=String(r[k])){c.dataset.t=String(r[k]);c.querySelector("small").textContent="Berikutnya: "+new Date(r[k]).toLocaleString("id-ID",{weekday:"long",day:"numeric",month:"long",year:k=="y"?"numeric":undefined,hour:"2-digit",minute:"2-digit"}).replace(":",".")}
+  c.querySelector(".pb i").style.width=Math.max(0,Math.min(100,(now-st[k])/(r[k]-st[k])*100)).toFixed(2)+"%";c.classList.toggle("soon",ms<36e5)});
+ const d=new Date(now),h=(d.getHours()%12+d.getMinutes()/60)*30,mi=(d.getMinutes()+d.getSeconds()/60)*6,se=d.getSeconds()*6,rot=function(id,a){const e=$(id);if(e)e.setAttribute("transform","rotate("+a+" 32 32)")};rot("cdhh",h);rot("cdmm",mi);rot("cdss",se)}
+
+function cdInfo(k){const r=resetTimes(Date.now()),f=function(x){return new Date(x).toLocaleString("id-ID",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).replace(":",".")};
+ note("Reset "+({d:"harian",w:"mingguan",m:"bulanan",y:"tahunan"})[k]+" berikutnya: "+f(r[k])+".")}
+
+function whCfg(){try{return Object.assign({u:"",d:false,w:false,m:false,y:false},JSON.parse(localStorage.wh||"{}"))}catch(e){return{u:"",d:false,w:false,m:false,y:false}}}
 
 function whStatus(){const c=whCfg();$("whs").textContent=!c.u?"belum diatur":(WHRE.test(c.u)?"siap":"URL tidak valid")}
 
 function whSave(){const u=$("whu").value.trim();if(u&&!WHRE.test(u)){$("whm").textContent="URL tidak valid. Formatnya https://discord.com/api/webhooks/ID/TOKEN.";$("whs").textContent="URL tidak valid";return}
- try{localStorage.wh=JSON.stringify({u:u,d:$("whd").checked,w:$("whw").checked,m:$("whm2").checked})}catch(e){}$("whm").textContent="Pengaturan webhook disimpan.";whStatus()}
+ try{localStorage.wh=JSON.stringify({u:u,d:$("whd").checked,w:$("whw").checked,m:$("whm2").checked,y:$("why").checked})}catch(e){}$("whm").textContent="Pengaturan webhook disimpan.";whStatus()}
 
-function whLoad(){const c=whCfg();$("whu").value=c.u;$("whd").checked=!!c.d;$("whw").checked=!!c.w;$("whm2").checked=!!c.m;whStatus()}
+function whLoad(){const c=whCfg();$("whu").value=c.u;$("whd").checked=!!c.d;$("whw").checked=!!c.w;$("whm2").checked=!!c.m;$("why").checked=!!c.y;whStatus()}
 
 async function whPost(body){const c=whCfg();if(!WHRE.test(c.u)){note("Isi URL webhook Discord yang valid di Admin > Pengaturan > Umum.");return false}
  for(let a=0;a<2;a++){try{const r=await fetch(c.u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
@@ -1656,6 +1843,7 @@ function whPayload(kind){const W=sumWindow(kind);
  if(rows.length>30)tbl+="\n... dan "+(rows.length-30)+" pemain lain";
  const cut=function(s){return s.length>1000?s.slice(0,990)+"...":s};
  const fields=[{name:"Total gain "+W.prevL.toLowerCase(),value:"+"+fmt(ty),inline:true},{name:"Gain terbanyak",value:cut(top?top.n+" (+"+fmt(top.y)+")":"-"),inline:true},{name:"Naik level",value:String(evs.length),inline:true},{name:"Gain "+W.curL.toLowerCase()+" (sejauh ini)",value:"+"+fmt(tt),inline:true}];
+ if(kind=="y"){const ym=yearMonths(W.yr).filter(function(x){return x.g!=null});if(ym.length){const best=ym.slice().sort(function(a,b){return b.g-a.g})[0];fields.push({name:"Gain per bulan "+W.yr+" (tersibuk: "+BLN[best.m]+")",value:"```\n"+ym.map(function(x){return BLN[x.m].padEnd(4)+"+"+fmt(x.g)}).join("\n")+"\n```"})}}
  const sk=skillGains(W.prev).slice(0,5);
  if(sk.length)fields.push({name:"Skill dengan gain terbanyak",value:cut(sk.map(function(x,i){return (i+1)+". "+x.s+": +"+fmt(x.g)+(x.top?" ("+x.top.n+" +"+fmt(x.top.g)+")":"")}).join("\n"))});
  if(evs.length)fields.push({name:"Naik level",value:cut(evs.slice(0,10).map(function(e){return e.n+": "+e.s+" Lv "+e.a+" > "+e.b}).join("\n"))});
@@ -1670,8 +1858,8 @@ async function whTest(){if(!canEdit())return;const ok=await whPost({username:"Co
 let whBusy=false;
 
 async function autoWebhook(){if(VIEW||whBusy)return;const c=whCfg();if(!WHRE.test(c.u))return;whBusy=true;
- try{for(const kind of ["m","w","d"]){if(!c[kind=="m"?"m":kind])continue;const p=whPayload(kind);if(!p.hasData||localStorage[kind+"wh"]===p.key)continue;
-  const ok=await whPost(p.body);if(ok){localStorage[kind+"wh"]=p.key;note("Laporan "+({d:"harian",w:"mingguan",m:"bulanan"})[kind]+" terkirim ke Discord.")}
+ try{for(const kind of ["y","m","w","d"]){if(!c[kind])continue;const p=whPayload(kind);if(!p.hasData||localStorage[kind+"wh"]===p.key)continue;
+  const ok=await whPost(p.body);if(ok){localStorage[kind+"wh"]=p.key;note("Laporan "+({d:"harian",w:"mingguan",m:"bulanan",y:"tahunan"})[kind]+" terkirim ke Discord.")}
   await new Promise(function(z){setTimeout(z,1500)})}}finally{whBusy=false}}
 
 /* --- Laporan live: peringkat semua skill, pesan lama diganti tiap pembaruan --- */
@@ -1780,7 +1968,7 @@ function viewLink(){const o={n:names(),l:$("lw").checked?1:0},b=btoa(unescape(en
    18. RIWAYAT PERUBAHAN (CHANGELOG)
    Riwayat perubahan aplikasi dan jendela Apa yang baru.
    ============================================================ */
-const CL=[{"v":84,"d":"17 Des 2026","t":["Teks kustom di laporan harian dan rank live dihapus.","Fitur baru khusus admin: menu \uD83D\uDCAC Custom untuk mengirim teks bebas ke satu atau beberapa webhook Discord sekaligus (tambah, aktifkan, tes, hapus webhook).","Nama Overall di laporan live kini \uD83C\uDF1F Overall (tanpa gambar)."]},{"v":83,"d":"17 Des 2026","t":["Laporan rank live: nama tiap skill kini bisa memakai gambar dari folder .github/skill/ di repositori (overall.png, melee.png, dan seterusnya). Skill tanpa gambar memakai emoji. Laporan dipecah menjadi 2 pesan karena batas 10 embed per pesan Discord."]},{"v":82,"d":"17 Des 2026","t":["Reset harian, mingguan, dan bulanan kini pukul 06.00 WIB (sebelumnya 00.00): laporan harian berisi gain 06.00 sampai 06.00 yang baru berakhir, mingguan mulai Senin 06.00, bulanan mulai tanggal 1 pukul 06.00. Kolom Hari ini, Minggu ini, dan Bulan ini di seluruh aplikasi ikut memakai batas ini.","Laporan harian, mingguan, dan bulanan otomatis kini dicek tiap menit selama aplikasi terbuka, jadi terkirim tepat setelah reset tanpa perlu memuat ulang.","Baru: teks kustom untuk webhook laporan harian dan webhook rank live (Setting > Umum), dengan kode seperti {tanggal}, {total}, {top}, {waktu}, dan {gain_hari}."]},{"v":81,"d":"17 Des 2026","t":["Perbaikan laporan harian, mingguan, dan bulanan: riwayat XP kini menyimpan satu titik per jam (dan satu per hari untuk data lebih dari 3 hari). Sebelumnya titik terakhir terus tergeser, sehingga setelah pergantian hari laporan Kemarin bisa berisi gain hari sebelumnya (kemarin lusa) atau kosong. Perbaikan berlaku untuk data yang direkam mulai sekarang."]},{"v":80,"d":"15 Des 2026","t":["Admin kini bisa menambah foto untuk tiap pemain (tab Admin > Foto pemain), lengkap dengan pemotong gambar. Foto tampil di detail pemain, kartu profil (PNG), dan Compare. Salin avatars.json ke repositori agar pengunjung ikut melihatnya."]},{"v":79,"d":"15 Des 2026","t":["Kalkulator dirapikan: kartu utama (pemain, skill, XP, target) dengan bar progres bercahaya dan dua kartu hasil besar (Level saat ini dan XP ke target). Opsi lanjutan, Boost XP, dan Relic of Wisdom kini lipat (tap untuk membuka)."]},{"v":78,"d":"15 Des 2026","t":["Perbaikan Compare: pilihan Pemain B tidak terisi karena bentrok ID dengan kotak centang Uraikan ke bahan dasar di Kalkulator. ID dipisah sehingga Pemain B kini terisi dan bisa dipilih."]},{"v":77,"d":"15 Des 2026","t":["Pilih pemain di Compare dirombak: tiga slot berwarna (A, B, C opsional), kolom cari nama, dan daftar pemain berbentuk chip yang cukup diketuk. Tombol Bandingkan baru aktif saat minimal 2 pemain dipilih."]},{"v":76,"d":"15 Des 2026","t":["Tampilan Compare diperbarui: kartu pemain dengan avatar, mahkota untuk XP overall tertinggi, bar unggul, banner ringkasan, dan Duel per skill (bar adu untuk 2 pemain, bar sejajar untuk 3 pemain)."]},{"v":75,"d":"15 Des 2026","t":["Setting dipindah ke paling bawah menu, di bawah Changelog."]},{"v":74,"d":"15 Des 2026","t":["Pengaturan diganti nama menjadi Setting (\u2699\uFE0F) dan masuk ke menu, tepat di bawah Share, hanya tampil saat masuk sebagai admin."]},{"v":73,"d":"15 Des 2026","t":["Saat masuk sebagai admin, di bawah deskripsi header tampil \uD83C\uDF1F Admin | Nama Admin. Nama diambil dari kolom Nama tampilan di tab Admin."]},{"v":72,"d":"15 Des 2026","t":["Urutan menu: Notification, Rangking, Compare, Calculator, Share, Changelog."]},{"v":71,"d":"15 Des 2026","t":["Urutan menu diubah: Notification, Rangking, Compare, Share, Calculator, Changelog. Ikon Changelog diganti \uD83D\uDCDC."]},{"v":70,"d":"15 Des 2026","t":["Menu kecil kini berisi enam fitur: Calculator, Rangking, Share, Compare, Notification (\uD83D\uDD14, dulu tombol Notif), dan Changelog (\uD83D\uDCDC). Titik oranye muncul di tombol garis tiga saat ada notifikasi baru."]},{"v":69,"d":"15 Des 2026","t":["Empat fitur (Calculator, Rangking, Share, Compare) dipindah ke menu kecil di bawah tombol garis tiga (pojok kanan atas), terbuka ke bawah dan ke kiri."]},{"v":68,"d":"15 Des 2026","t":["Nama tab diubah: Calculator \uD83D\uDCDF, Rangking \uD83C\uDF96\uFE0F, Share \u2197, dan Compare \u2694\uFE0F."]},{"v":68,"d":"15 Des 2026","t":["Pengiriman otomatis webhook Discord (laporan live dan laporan harian, mingguan, bulanan) kini tetap berjalan tanpa login admin selama webhook sudah diatur di perangkat itu. Mengubah pengaturan, Kirim sekarang, tes, dan Hapus pesan live tetap khusus admin."]},{"v":67,"d":"15 Des 2026","t":["Foto profil kini bisa disesuaikan sebelum disimpan: geser untuk mengatur posisi, zoom dengan penggeser, roda mouse, atau cubit, dan putar 90 derajat. Tombol Sesuaikan membuka lagi foto yang sudah tersimpan."]},{"v":66,"d":"15 Des 2026","t":["Tombol Pengaturan di header dihapus dan dipindah ke tab Admin (tombol Pengaturan di panel admin). Tombol Compare baru di header agar semua pengunjung tetap bisa membandingkan pemain tanpa membuka Pengaturan."]},{"v":65,"d":"15 Des 2026","t":["Tab login admin dipindah ke pojok kanan atas dengan foto profil yang bisa diganti dari galeri perangkat. Tab Cari dipindah ke kiri tombol login dengan ikon kaca pembesar."]},{"v":64,"d":"15 Des 2026","t":["Login admin: tab Admin dengan password (disimpan sebagai hash di admin.json). Tanpa login, aplikasi hanya menampilkan data: Pengaturan, import, preset, template, dan webhook terkunci, dan pengunjung membaca daftar nick dari players.txt."]},{"v":63,"d":"13 Des 2026","t":["Tautan baru membuka halaman baca-saja khusus tanpa tombol Keluar."]},{"v":62,"d":"13 Des 2026","t":["Laporan live Discord kini menampilkan tambahan XP hari ini di samping Total XP, contoh 110 (+10), serta gain hari ini, minggu ini, dan bulan ini di bawahnya."]},{"v":61,"d":"13 Des 2026","t":["Opsi baru di Pengaturan: Jaga layar tetap menyala (Wake Lock) agar layar tidak mati selama aplikasi terbuka. Kunci diminta ulang otomatis saat aplikasi terlihat lagi."]},{"v":60,"d":"13 Des 2026","t":["Perbaikan teks ganda pada catatan pengaturan laporan live Discord."]},{"v":59,"d":"13 Des 2026","t":["Judul laporan live Discord diubah menjadi Skill Rank (Live)."]},{"v":58,"d":"13 Des 2026","t":["Laporan live Discord kini selalu satu pesan: satu embed berisi semua skill dengan kolom Lv, Rank, dan XP lengkap (bukan K/M/B), lalu jumlah anggota, total XP, dan total level di bawah. Jika anggota banyak, baris per skill dikurangi otomatis agar tetap muat."]},{"v":57,"d":"13 Des 2026","t":["Format laporan live Discord dikembalikan seperti sebelumnya: satu embed per skill (Overall, Melee, Magic, dst.) dengan kolom Lv, Rank, dan XP lengkap, dibagi otomatis ke beberapa pesan bila perlu, dan ditutup Ringkasan guild."]},{"v":56,"d":"13 Des 2026","t":["Laporan live Discord kini satu pesan: satu embed berisi semua skill (urut Overall, Melee, Magic, dst.) dengan format lebih ringkas (XP dalam K/M/B), ditutup ringkasan jumlah anggota dan total XP. Jika anggota banyak, baris per skill dikurangi otomatis agar tetap muat satu pesan."]},{"v":55,"d":"13 Des 2026","t":["Urutan skill di laporan live Discord: Overall, Melee, Magic, Mining, Smithing, Woodcutting, Crafting, Fishing, Cooking, Tailoring, Alchemy."]},{"v":54,"d":"13 Des 2026","t":["Urutan skill di laporan live Discord: Overall, Mining, Smithing, Woodcutting, Crafting, Fishing, Cooking, Tailoring, Alchemy, lalu Melee dan Magic."]},{"v":53,"d":"13 Des 2026","t":["Webhook Discord laporan live: kirim peringkat overall dan 10 skill (urut sesuai rank pemain di daftar) secara otomatis, ditutup dengan jumlah anggota dan total XP. Pesan lama dihapus dan diganti setiap pembaruan, atau diedit di tempat.","Pengaturan interval 1 sampai 60 menit, tombol Kirim sekarang, dan tombol Hapus pesan live."]},{"v":52,"d":"13 Des 2026","t":["Kode aplikasi dirapikan per kategori fitur (konfigurasi, utilitas, data game, pemuatan, tab, pengaturan, statement, detail pemain, compare, kalkulator, peringkat, bagikan, cari, notifikasi, ringkasan, webhook, changelog, inisialisasi). Tidak ada perubahan perilaku."]},{"v":51,"d":"13 Des 2026","t":["Fitur pencapaian dihapus: tab Pencapaian, pencapaian kustom, kartu pencapaian, dan ringkasannya di detail pemain. Data pencapaian yang tersimpan di perangkat ikut dibersihkan."]},{"v":50,"d":"12 Des 2026","t":["Tab kalkulator, peringkat, bagikan, cari, dan pencapaian dipindah ke header, tepat di samping tombol Pengaturan dan Notif. Deretan tab di bawahnya kini khusus untuk 11 skill."]},{"v":49,"d":"12 Des 2026","t":["Pencapaian kustom: buat pencapaian sendiri dari level, XP, rank, level terendah, atau gain 7 hari. Berlaku per pemain atau untuk guild (semua anggota atau salah satu anggota), dengan tingkat Perunggu sampai Berlian.","Pencapaian kustom ikut tersimpan di backup dan muncul di kartu pencapaian."]},{"v":48,"d":"12 Des 2026","t":["Bagikan kartu pencapaian: gambar kartu per pemain yang bisa dibagikan ke media sosial lewat menu bagikan HP, disimpan sebagai PNG, atau disalin sebagai teks keterangan."]},{"v":47,"d":"12 Des 2026","t":["Pencapaian (achievement): tab baru dengan 32 pencapaian berjenjang Perunggu sampai Berlian untuk level, peringkat, XP, dan aktivitas.","Notifikasi saat pemain meraih pencapaian baru, papan jumlah pencapaian guild, dan ringkasan pencapaian di detail pemain."]},{"v":46,"d":"12 Des 2026","t":["Pemain tidak aktif: tabel di tab Peringkat dengan batas 3, 7, 14, atau 30 hari tanpa gain XP, lengkap dengan waktu terakhir aktif.","Tab Cari: cari pemain mana pun di highscore (maks. 5 nick), per skill atau semua skill, dengan rank, level, XP, dan pemain di atasnya. Bisa langsung ditambahkan ke daftar."]},{"v": 45, "d": "12 Des 2026", "t": ["Riwayat perubahan: halaman \"Apa yang baru\" tampil sekali setelah aplikasi diperbarui, dan bisa dibuka lagi dari Pengaturan."]}, {"v": 44, "d": "12 Des 2026", "t": ["Fitur kamus item dan monster dihapus.", "Angka ringkas memakai satuan Inggris: K (thousand), M (million), B (billion)."]}, {"v": 43, "d": "12 Des 2026", "t": ["Template gambar kustom di tab Bagikan: judul, tema warna, ukuran huruf, kolom, footer, baris total, dan tanggal.", "Tema, judul, dan footer juga dipakai oleh kartu profil."]}, {"v": 42, "d": "12 Des 2026", "t": ["Webhook Discord: kirim laporan gain harian, mingguan, dan bulanan, otomatis atau manual.", "Tombol Kirim ke Discord di jendela ringkasan."]}, {"v": 41, "d": "12 Des 2026", "t": ["Detail pemain: Skill terlemah, Jarak ke Level 120, dan Jarak ke peringkat atas.", "Kartu profil (PNG) yang bisa disimpan atau dibagikan.", "Mode tampilan baca-saja lewat tautan, tanpa mengubah daftar nick penerima."]}, {"v": 40, "d": "12 Des 2026", "t": ["Brewer's Cape juga berlaku di kalkulator melee dan magic.", "Perkiraan bahan alchemy yang didapat dari monster."]}, {"v": 39, "d": "12 Des 2026", "t": ["Brewer's Cape di kalkulator alchemy: perkiraan tanaman dan bahan yang perlu didapat."]}, {"v": 38, "d": "12 Des 2026", "t": ["Tambahan 13 monster dan boss di kalkulator melee dan magic."]}, {"v": 37, "d": "12 Des 2026", "t": ["Skill dengan gain terbanyak tampil di ringkasan harian, mingguan, dan bulanan, lengkap dengan pemain teratas per skill."]}, {"v": 36, "d": "12 Des 2026", "t": ["Ringkasan mingguan dan bulanan seperti ringkasan harian, dengan tombol pindah antar periode.", "Gambar statement lebih ringkas: lebar kolom menyesuaikan dan angka besar diringkas otomatis agar tidak bertabrakan."]}, {"v": 35, "d": "", "t": ["Versi ini dan sebelumnya: tab skill, kalkulator XP dan bahan, boost dan relic, papan peringkat gain, notifikasi naik level, detail pemain, compare, export dan import, backup, serta ringkasan harian."]}];
+const CL=[{"v":88,"d":"17 Des 2026","t":["Countdown kini punya tab sendiri (ikon jam di kiri tombol Cari) berisi kartu hitung mundur reset harian, mingguan, bulanan, dan tahunan beserta bilah kemajuan dan jam analog.","Ganti nama pemain: Setting > Pemain > Ganti nama pemain memindahkan riwayat XP dan gain nama lama ke nama baru (juga foto, catatan level, dan notifikasi). Catatan disimpan sebagai aliases.json agar pengunjung dan GitHub Actions ikut memindahkan riwayat.","Deteksi ganti nama otomatis: pemain yang hilang dari highscore overall dicocokkan dengan nama baru berdasarkan XP dan rank, lalu riwayatnya dipindahkan. Kasus yang meragukan tampil sebagai saran di Setting > Pemain.","Laporan tahunan: ringkasan tahunan dengan rincian gain per bulan, periode Rangking Tahun ini dan Tahun lalu, hitung mundur reset tahunan, dan pengiriman otomatis ke Discord setiap 1 Januari pukul 06.00."]},{"v":87,"d":"17 Des 2026","t":["Tab skill kini memakai ikon yang sama dengan laporan Discord: gambar dari folder .github/skill/ di repositori (melee.png, magic.png, dan seterusnya), atau emoji bila gambar tidak ada. Overall selalu \uD83C\uDF1F."]},{"v":86,"d":"17 Des 2026","t":["Animasi saat hitung mundur habis: kotak yang mencapai nol berdenyut dengan cahaya emas, memercikkan bintang, menampilkan \u2728 RESET! selama 6 detik, lalu hitungan berikutnya berjalan. Animasi dimatikan jika perangkat memakai mode kurangi gerakan."]},{"v":85,"d":"17 Des 2026","t":["Baru: hitung mundur reset harian, mingguan, dan bulanan di header (reset pukul 06.00). Ketuk salah satu untuk melihat waktu reset berikutnya. Angka berubah kuning saat tinggal kurang dari 1 jam."]},{"v":84,"d":"17 Des 2026","t":["Teks kustom di laporan harian dan rank live dihapus.","Fitur baru khusus admin: menu \uD83D\uDCAC Custom untuk mengirim teks bebas ke satu atau beberapa webhook Discord sekaligus (tambah, aktifkan, tes, hapus webhook).","Nama Overall di laporan live kini \uD83C\uDF1F Overall (tanpa gambar)."]},{"v":83,"d":"17 Des 2026","t":["Laporan rank live: nama tiap skill kini bisa memakai gambar dari folder .github/skill/ di repositori (overall.png, melee.png, dan seterusnya). Skill tanpa gambar memakai emoji. Laporan dipecah menjadi 2 pesan karena batas 10 embed per pesan Discord."]},{"v":82,"d":"17 Des 2026","t":["Reset harian, mingguan, dan bulanan kini pukul 06.00 WIB (sebelumnya 00.00): laporan harian berisi gain 06.00 sampai 06.00 yang baru berakhir, mingguan mulai Senin 06.00, bulanan mulai tanggal 1 pukul 06.00. Kolom Hari ini, Minggu ini, dan Bulan ini di seluruh aplikasi ikut memakai batas ini.","Laporan harian, mingguan, dan bulanan otomatis kini dicek tiap menit selama aplikasi terbuka, jadi terkirim tepat setelah reset tanpa perlu memuat ulang.","Baru: teks kustom untuk webhook laporan harian dan webhook rank live (Setting > Umum), dengan kode seperti {tanggal}, {total}, {top}, {waktu}, dan {gain_hari}."]},{"v":81,"d":"17 Des 2026","t":["Perbaikan laporan harian, mingguan, dan bulanan: riwayat XP kini menyimpan satu titik per jam (dan satu per hari untuk data lebih dari 3 hari). Sebelumnya titik terakhir terus tergeser, sehingga setelah pergantian hari laporan Kemarin bisa berisi gain hari sebelumnya (kemarin lusa) atau kosong. Perbaikan berlaku untuk data yang direkam mulai sekarang."]},{"v":80,"d":"15 Des 2026","t":["Admin kini bisa menambah foto untuk tiap pemain (tab Admin > Foto pemain), lengkap dengan pemotong gambar. Foto tampil di detail pemain, kartu profil (PNG), dan Compare. Salin avatars.json ke repositori agar pengunjung ikut melihatnya."]},{"v":79,"d":"15 Des 2026","t":["Kalkulator dirapikan: kartu utama (pemain, skill, XP, target) dengan bar progres bercahaya dan dua kartu hasil besar (Level saat ini dan XP ke target). Opsi lanjutan, Boost XP, dan Relic of Wisdom kini lipat (tap untuk membuka)."]},{"v":78,"d":"15 Des 2026","t":["Perbaikan Compare: pilihan Pemain B tidak terisi karena bentrok ID dengan kotak centang Uraikan ke bahan dasar di Kalkulator. ID dipisah sehingga Pemain B kini terisi dan bisa dipilih."]},{"v":77,"d":"15 Des 2026","t":["Pilih pemain di Compare dirombak: tiga slot berwarna (A, B, C opsional), kolom cari nama, dan daftar pemain berbentuk chip yang cukup diketuk. Tombol Bandingkan baru aktif saat minimal 2 pemain dipilih."]},{"v":76,"d":"15 Des 2026","t":["Tampilan Compare diperbarui: kartu pemain dengan avatar, mahkota untuk XP overall tertinggi, bar unggul, banner ringkasan, dan Duel per skill (bar adu untuk 2 pemain, bar sejajar untuk 3 pemain)."]},{"v":75,"d":"15 Des 2026","t":["Setting dipindah ke paling bawah menu, di bawah Changelog."]},{"v":74,"d":"15 Des 2026","t":["Pengaturan diganti nama menjadi Setting (\u2699\uFE0F) dan masuk ke menu, tepat di bawah Share, hanya tampil saat masuk sebagai admin."]},{"v":73,"d":"15 Des 2026","t":["Saat masuk sebagai admin, di bawah deskripsi header tampil \uD83C\uDF1F Admin | Nama Admin. Nama diambil dari kolom Nama tampilan di tab Admin."]},{"v":72,"d":"15 Des 2026","t":["Urutan menu: Notification, Rangking, Compare, Calculator, Share, Changelog."]},{"v":71,"d":"15 Des 2026","t":["Urutan menu diubah: Notification, Rangking, Compare, Share, Calculator, Changelog. Ikon Changelog diganti \uD83D\uDCDC."]},{"v":70,"d":"15 Des 2026","t":["Menu kecil kini berisi enam fitur: Calculator, Rangking, Share, Compare, Notification (\uD83D\uDD14, dulu tombol Notif), dan Changelog (\uD83D\uDCDC). Titik oranye muncul di tombol garis tiga saat ada notifikasi baru."]},{"v":69,"d":"15 Des 2026","t":["Empat fitur (Calculator, Rangking, Share, Compare) dipindah ke menu kecil di bawah tombol garis tiga (pojok kanan atas), terbuka ke bawah dan ke kiri."]},{"v":68,"d":"15 Des 2026","t":["Nama tab diubah: Calculator \uD83D\uDCDF, Rangking \uD83C\uDF96\uFE0F, Share \u2197, dan Compare \u2694\uFE0F."]},{"v":68,"d":"15 Des 2026","t":["Pengiriman otomatis webhook Discord (laporan live dan laporan harian, mingguan, bulanan) kini tetap berjalan tanpa login admin selama webhook sudah diatur di perangkat itu. Mengubah pengaturan, Kirim sekarang, tes, dan Hapus pesan live tetap khusus admin."]},{"v":67,"d":"15 Des 2026","t":["Foto profil kini bisa disesuaikan sebelum disimpan: geser untuk mengatur posisi, zoom dengan penggeser, roda mouse, atau cubit, dan putar 90 derajat. Tombol Sesuaikan membuka lagi foto yang sudah tersimpan."]},{"v":66,"d":"15 Des 2026","t":["Tombol Pengaturan di header dihapus dan dipindah ke tab Admin (tombol Pengaturan di panel admin). Tombol Compare baru di header agar semua pengunjung tetap bisa membandingkan pemain tanpa membuka Pengaturan."]},{"v":65,"d":"15 Des 2026","t":["Tab login admin dipindah ke pojok kanan atas dengan foto profil yang bisa diganti dari galeri perangkat. Tab Cari dipindah ke kiri tombol login dengan ikon kaca pembesar."]},{"v":64,"d":"15 Des 2026","t":["Login admin: tab Admin dengan password (disimpan sebagai hash di admin.json). Tanpa login, aplikasi hanya menampilkan data: Pengaturan, import, preset, template, dan webhook terkunci, dan pengunjung membaca daftar nick dari players.txt."]},{"v":63,"d":"13 Des 2026","t":["Tautan baru membuka halaman baca-saja khusus tanpa tombol Keluar."]},{"v":62,"d":"13 Des 2026","t":["Laporan live Discord kini menampilkan tambahan XP hari ini di samping Total XP, contoh 110 (+10), serta gain hari ini, minggu ini, dan bulan ini di bawahnya."]},{"v":61,"d":"13 Des 2026","t":["Opsi baru di Pengaturan: Jaga layar tetap menyala (Wake Lock) agar layar tidak mati selama aplikasi terbuka. Kunci diminta ulang otomatis saat aplikasi terlihat lagi."]},{"v":60,"d":"13 Des 2026","t":["Perbaikan teks ganda pada catatan pengaturan laporan live Discord."]},{"v":59,"d":"13 Des 2026","t":["Judul laporan live Discord diubah menjadi Skill Rank (Live)."]},{"v":58,"d":"13 Des 2026","t":["Laporan live Discord kini selalu satu pesan: satu embed berisi semua skill dengan kolom Lv, Rank, dan XP lengkap (bukan K/M/B), lalu jumlah anggota, total XP, dan total level di bawah. Jika anggota banyak, baris per skill dikurangi otomatis agar tetap muat."]},{"v":57,"d":"13 Des 2026","t":["Format laporan live Discord dikembalikan seperti sebelumnya: satu embed per skill (Overall, Melee, Magic, dst.) dengan kolom Lv, Rank, dan XP lengkap, dibagi otomatis ke beberapa pesan bila perlu, dan ditutup Ringkasan guild."]},{"v":56,"d":"13 Des 2026","t":["Laporan live Discord kini satu pesan: satu embed berisi semua skill (urut Overall, Melee, Magic, dst.) dengan format lebih ringkas (XP dalam K/M/B), ditutup ringkasan jumlah anggota dan total XP. Jika anggota banyak, baris per skill dikurangi otomatis agar tetap muat satu pesan."]},{"v":55,"d":"13 Des 2026","t":["Urutan skill di laporan live Discord: Overall, Melee, Magic, Mining, Smithing, Woodcutting, Crafting, Fishing, Cooking, Tailoring, Alchemy."]},{"v":54,"d":"13 Des 2026","t":["Urutan skill di laporan live Discord: Overall, Mining, Smithing, Woodcutting, Crafting, Fishing, Cooking, Tailoring, Alchemy, lalu Melee dan Magic."]},{"v":53,"d":"13 Des 2026","t":["Webhook Discord laporan live: kirim peringkat overall dan 10 skill (urut sesuai rank pemain di daftar) secara otomatis, ditutup dengan jumlah anggota dan total XP. Pesan lama dihapus dan diganti setiap pembaruan, atau diedit di tempat.","Pengaturan interval 1 sampai 60 menit, tombol Kirim sekarang, dan tombol Hapus pesan live."]},{"v":52,"d":"13 Des 2026","t":["Kode aplikasi dirapikan per kategori fitur (konfigurasi, utilitas, data game, pemuatan, tab, pengaturan, statement, detail pemain, compare, kalkulator, peringkat, bagikan, cari, notifikasi, ringkasan, webhook, changelog, inisialisasi). Tidak ada perubahan perilaku."]},{"v":51,"d":"13 Des 2026","t":["Fitur pencapaian dihapus: tab Pencapaian, pencapaian kustom, kartu pencapaian, dan ringkasannya di detail pemain. Data pencapaian yang tersimpan di perangkat ikut dibersihkan."]},{"v":50,"d":"12 Des 2026","t":["Tab kalkulator, peringkat, bagikan, cari, dan pencapaian dipindah ke header, tepat di samping tombol Pengaturan dan Notif. Deretan tab di bawahnya kini khusus untuk 11 skill."]},{"v":49,"d":"12 Des 2026","t":["Pencapaian kustom: buat pencapaian sendiri dari level, XP, rank, level terendah, atau gain 7 hari. Berlaku per pemain atau untuk guild (semua anggota atau salah satu anggota), dengan tingkat Perunggu sampai Berlian.","Pencapaian kustom ikut tersimpan di backup dan muncul di kartu pencapaian."]},{"v":48,"d":"12 Des 2026","t":["Bagikan kartu pencapaian: gambar kartu per pemain yang bisa dibagikan ke media sosial lewat menu bagikan HP, disimpan sebagai PNG, atau disalin sebagai teks keterangan."]},{"v":47,"d":"12 Des 2026","t":["Pencapaian (achievement): tab baru dengan 32 pencapaian berjenjang Perunggu sampai Berlian untuk level, peringkat, XP, dan aktivitas.","Notifikasi saat pemain meraih pencapaian baru, papan jumlah pencapaian guild, dan ringkasan pencapaian di detail pemain."]},{"v":46,"d":"12 Des 2026","t":["Pemain tidak aktif: tabel di tab Peringkat dengan batas 3, 7, 14, atau 30 hari tanpa gain XP, lengkap dengan waktu terakhir aktif.","Tab Cari: cari pemain mana pun di highscore (maks. 5 nick), per skill atau semua skill, dengan rank, level, XP, dan pemain di atasnya. Bisa langsung ditambahkan ke daftar."]},{"v": 45, "d": "12 Des 2026", "t": ["Riwayat perubahan: halaman \"Apa yang baru\" tampil sekali setelah aplikasi diperbarui, dan bisa dibuka lagi dari Pengaturan."]}, {"v": 44, "d": "12 Des 2026", "t": ["Fitur kamus item dan monster dihapus.", "Angka ringkas memakai satuan Inggris: K (thousand), M (million), B (billion)."]}, {"v": 43, "d": "12 Des 2026", "t": ["Template gambar kustom di tab Bagikan: judul, tema warna, ukuran huruf, kolom, footer, baris total, dan tanggal.", "Tema, judul, dan footer juga dipakai oleh kartu profil."]}, {"v": 42, "d": "12 Des 2026", "t": ["Webhook Discord: kirim laporan gain harian, mingguan, dan bulanan, otomatis atau manual.", "Tombol Kirim ke Discord di jendela ringkasan."]}, {"v": 41, "d": "12 Des 2026", "t": ["Detail pemain: Skill terlemah, Jarak ke Level 120, dan Jarak ke peringkat atas.", "Kartu profil (PNG) yang bisa disimpan atau dibagikan.", "Mode tampilan baca-saja lewat tautan, tanpa mengubah daftar nick penerima."]}, {"v": 40, "d": "12 Des 2026", "t": ["Brewer's Cape juga berlaku di kalkulator melee dan magic.", "Perkiraan bahan alchemy yang didapat dari monster."]}, {"v": 39, "d": "12 Des 2026", "t": ["Brewer's Cape di kalkulator alchemy: perkiraan tanaman dan bahan yang perlu didapat."]}, {"v": 38, "d": "12 Des 2026", "t": ["Tambahan 13 monster dan boss di kalkulator melee dan magic."]}, {"v": 37, "d": "12 Des 2026", "t": ["Skill dengan gain terbanyak tampil di ringkasan harian, mingguan, dan bulanan, lengkap dengan pemain teratas per skill."]}, {"v": 36, "d": "12 Des 2026", "t": ["Ringkasan mingguan dan bulanan seperti ringkasan harian, dengan tombol pindah antar periode.", "Gambar statement lebih ringkas: lebar kolom menyesuaikan dan angka besar diringkas otomatis agar tidak bertabrakan."]}, {"v": 35, "d": "", "t": ["Versi ini dan sebelumnya: tab skill, kalkulator XP dan bahan, boost dan relic, papan peringkat gain, notifikasi naik level, detail pemain, compare, export dan import, backup, serta ringkasan harian."]}];
 
 const APPV=CL[0].v;
 
@@ -1829,7 +2017,7 @@ render();
 
 refresh().then(function(){if(changelogDue())showChangelog(true);runSummaries();liveInit()});
 
-start();setInterval(function(){autoWebhook()},60000);
+start();setInterval(function(){autoWebhook()},60000);cdTick();setInterval(cdTick,1000);
 })();
 
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
