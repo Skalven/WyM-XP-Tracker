@@ -1,4 +1,4 @@
-{
+{{
  "v": 2,
  "admins": [
   {
@@ -16,8 +16,8 @@
   {
    "n": "Moon",
    "iter": 210000,
-   "salt": "BTFzYKqzvK36sV3WRh476Q==",
-   "hash": "8g3byUaf9Do1Hmj43nw+VT40HGoLwMTrVrbUjTytS44="
+   "salt": "LR/rBUBDBY+tbf7FzJUFYw==",
+   "hash": "VpzypORu8wFoiISHJuDWDlRu+0agv45kdlvu/TdHAMo="
   }
  ]
 }
