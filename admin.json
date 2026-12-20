@@ -1,0 +1,23 @@
+{
+ "v": 2,
+ "admins": [
+  {
+   "n": "",
+   "iter": 210000,
+   "salt": "pMSjVpDnrjEQVVQPZahQCQ==",
+   "hash": "ljkTiwilwV/nK9NB3fSIEEEPk/A/m8EuttMk2PhI5Tg="
+  },
+  {
+   "n": "Skalven",
+   "iter": 210000,
+   "salt": "yq3umPV7L7uMbBgt9I6FhA==",
+   "hash": "dAYf5L04bpoDJPjDVjx5gnyyI/ABbBKdVHBxqiO1GZg="
+  },
+  {
+   "n": "Moon",
+   "iter": 210000,
+   "salt": "BTFzYKqzvK36sV3WRh476Q==",
+   "hash": "8g3byUaf9Do1Hmj43nw+VT40HGoLwMTrVrbUjTytS44="
+  }
+ ]
+}
