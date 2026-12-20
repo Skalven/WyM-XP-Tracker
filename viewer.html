@@ -240,6 +240,7 @@ details.col[open]>summary:after{content:"\25B4"}
 .cbtn.cdb .cbl{display:none;font-size:12px;font-weight:700;white-space:nowrap}.cbtn.cdb.on{width:auto;padding:0 12px;gap:6px;border-radius:999px}.cbtn.cdb.on .cbl{display:inline}
 @media(max-width:430px){.cbtn.cdb.on{width:36px;padding:0;border-radius:50%}.cbtn.cdb.on .cbl{display:none}}
 @media print{#cdbox{display:none!important}}
+.cwf{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd)}.cwf img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}.cwf span{flex:1;min-width:0;word-break:break-all;font-size:12px}.cwf small{display:block;opacity:.65}.cwf .a{margin:0;padding:6px 10px}
 </style></head><body>
 <!-- ===== Indikator loading & toast ===== -->
 <div id="topbar"><i></i></div><div id="toasts"></div>
@@ -290,15 +291,17 @@ details.col[open]>summary:after{content:"\25B4"}
 <div id="adminbox"><div class="col"><div class="top"><span>Admin</span><em id="admst">-</em></div>
 <div class="prof"><div class="pav" id="pavbig"></div><div class="pin"><label for="profn">Nama tampilan</label><input id="profn" maxlength="24" placeholder="Nama Anda" style="width:100%" onchange="profSaveName()"><div class="admrow"><button class="a" onclick="$('proff').click()">Ganti foto</button><button class="a" onclick="profEdit()">Sesuaikan</button><button class="a" onclick="profClear()">Hapus foto</button></div><input type="file" id="proff" accept="image/*" hidden onchange="profLoad(this)"><div class="s" id="profmsg">Foto dan nama hanya tersimpan di perangkat ini.</div></div></div>
 <div id="admlogin"><div class="s" style="margin-bottom:8px">Masuk sebagai admin untuk membuka Pengaturan (daftar nick, webhook, import, backup) dan mengubah data. Tanpa login, aplikasi hanya menampilkan data.</div>
-<label for="admpw">Password admin</label><input id="admpw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')admLogin()" style="width:100%"><div class="admrow"><button class="a" onclick="admLogin()">Masuk</button></div></div>
+<label for="admpw">Password admin</label><input id="admpw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')admLogin()" style="width:100%"><div class="admrow"><button class="a" onclick="admLogin()">Masuk</button></div><div class="admrow" id="admpick"></div></div>
 <div id="admpanel" style="display:none"><div class="s" id="admopen"></div>
 <div class="admrow"><button class="a" id="admout1" onclick="admLogout()">Keluar admin</button><button class="a" onclick="openSet()">&#9881;&#65039; Setting</button></div>
 <h3>Daftar nick untuk pengunjung</h3><div class="s">Pengunjung membaca daftar dari file players.txt di repositori. Salin daftar Anda saat ini, lalu tempel ke players.txt dan commit.</div><div class="admrow"><button class="a" onclick="admCopyNames()">Salin daftar untuk players.txt</button></div>
 <h3>Foto pemain</h3><div class="s">Foto tampil di detail pemain, kartu profil, dan Compare. Pilih foto lalu atur potongannya. Foto tersimpan di perangkat ini. Agar pengunjung ikut melihatnya, salin avatars.json lalu tempel ke file avatars.json di repositori dan commit.</div>
 <div id="pavlist"></div><input type="file" id="pavf" accept="image/*" hidden onchange="pavLoadFile(this)">
 <div class="admrow"><button class="a" onclick="pavCopy()">Salin avatars.json</button><button class="a" onclick="pavDl()">Unduh avatars.json</button></div><div class="s" id="pavmsg"></div>
-<h3>Buat atau ganti password admin</h3><div class="s">Password diubah menjadi hash di perangkat ini dan tidak dikirim ke mana pun. Gunakan password yang panjang karena isi admin.json bisa dibaca publik.</div>
+<h3>Tambah admin atau ganti password</h3><div class="s">Setiap admin punya nama yang tersimpan di admin.json bersama hash password-nya, dan nama itu tampil di header saat admin masuk. Password yang berbeda menghasilkan nama yang berbeda. Beberapa nama (pisahkan dengan koma) boleh memakai password yang sama, dan saat masuk admin memilih namanya. Nama yang sudah ada akan diganti passwordnya. Password diubah menjadi hash di perangkat ini dan tidak dikirim ke mana pun. Gunakan password yang panjang karena isi admin.json bisa dibaca publik.</div>
+<label for="admnm" style="margin-top:8px;display:block">Nama admin (pisahkan dengan koma untuk beberapa admin dengan password sama)</label><input id="admnm" maxlength="120" autocomplete="off" placeholder="mis. Andi, Budi" style="width:100%">
 <div class="cg"><div><label for="admnew">Password baru</label><input id="admnew" type="password" autocomplete="new-password"></div><div><label for="admnew2">Ulangi password</label><input id="admnew2" type="password" autocomplete="new-password"></div></div>
+<label for="admold" style="margin-top:8px;display:block">admin.json yang sudah ada (terisi otomatis saat Anda masuk; kosongkan untuk memulai dari awal)</label><textarea id="admold" rows="3" spellcheck="false" placeholder="Tempel isi admin.json lama di sini agar admin lama tidak hilang"></textarea>
 <div class="admrow"><button class="a" onclick="admMake()">Buat admin.json</button></div><textarea id="admout" readonly placeholder="Isi admin.json muncul di sini"></textarea><div class="admrow"><button class="a" onclick="admCopyOut()">Salin isi</button></div><div class="s" id="admmsg2"></div></div>
 <div class="s" id="admmsg" style="margin-top:6px"></div>
 <div class="s" style="margin-top:8px">Catatan keamanan: pengunci ini berjalan di browser, jadi mencegah pengunjung biasa mengubah tampilan dan pengaturan, tetapi bukan pengaman penuh. Data bersama (players.txt, admin.json, dan Secret webhook) tetap hanya aman jika akses menulis ke repositori GitHub dibatasi.</div></div></div>
@@ -329,8 +332,11 @@ details.col[open]>summary:after{content:"\25B4"}
 <div class="full"><label for="tfo">Teks footer</label><input id="tfo" type="text" maxlength="60" placeholder="CoA XP Tracker" oninput="tplChange()"></div>
 <div class="full"><label>Kolom yang ditampilkan</label><div class="tchk"><input type="checkbox" id="tc_lv" onchange="tplChange()"><label for="tc_lv">Level</label></div><div class="tchk"><input type="checkbox" id="tc_rank" onchange="tplChange()"><label for="tc_rank">Rank</label></div><div class="tchk"><input type="checkbox" id="tc_xs" onchange="tplChange()"><label for="tc_xs">XP awal (mode rentang)</label></div><div class="tchk"><input type="checkbox" id="tc_xe" onchange="tplChange()"><label for="tc_xe">XP / XP akhir</label></div><div class="tchk"><input type="checkbox" id="tc_gain" onchange="tplChange()"><label for="tc_gain">Selisih (mode rentang)</label></div></div>
 <div class="tchk"><input type="checkbox" id="ttot" onchange="tplChange()"><label for="ttot">Baris total</label></div><div class="tchk"><input type="checkbox" id="tstm" onchange="tplChange()"><label for="tstm">Tanggal dibuat</label></div>
+<div class="full"><label>Background gambar</label><div class="admrow"><button class="a" onclick="document.getElementById('tbgf').click()">Pilih dari perangkat</button><button class="a danger" onclick="tplBgDel()">Hapus background</button></div><input type="file" id="tbgf" accept="image/*" hidden onchange="tplBgPick(this)"><div class="s" id="tbgm"></div></div>
+<div><label for="tbgd">Lapisan penutup: <span id="tbgv"></span></label><input type="range" id="tbgd" min="0" max="90" step="5" oninput="tplChange()"></div>
+<div><label for="tbgp">Posisi gambar</label><select id="tbgp" onchange="tplChange()"><option value="c">Tengah</option><option value="t">Atas</option><option value="b">Bawah</option></select></div>
 <div class="full"><button class="a" onclick="tplReset()">Reset template</button></div></div>
-<div class="s" style="margin-top:6px">Tema, judul, dan footer juga dipakai oleh kartu profil di detail pemain. Pengaturan disimpan di perangkat ini.</div></details>
+<div class="s" style="margin-top:6px">Tema, judul, footer, dan background juga dipakai oleh kartu profil di detail pemain. Lapisan penutup menggelapkan (atau memutihkan pada tema Terang) background agar tulisan tetap terbaca. Pengaturan disimpan di perangkat ini.</div></details>
 <div class="chartbox"><canvas id="shc"></canvas></div></div>
 <!-- ===== Statement rentang tanggal ===== -->
 <div id="stmtbox"><h2 id="stmttitle"></h2><div class="w"><table><thead><tr><th>#</th><th>Nama</th><th>Lv</th><th>Rank akhir</th><th>XP awal</th><th>XP akhir</th><th>Selisih</th></tr></thead><tbody id="sb"></tbody>
@@ -344,7 +350,7 @@ details.col[open]>summary:after{content:"\25B4"}
 <!-- ===== Jendela Pengaturan (Pemain, Umum, Export, Import, Compare) ===== -->
 <div id="sheet" onclick="if(event.target==this)closeSet()"><div class="sh">
 <div class="sh-h"><b>Setting</b><button class="x" onclick="closeSet()" aria-label="Tutup">&#10005;</button></div>
-<div class="seg" id="seg"><button class="on" onclick="setPane(0)">Pemain</button><button onclick="setPane(1)">Umum</button><button onclick="setPane(2)">Export</button><button onclick="setPane(3)">Import</button><button onclick="setPane(4)">Compare</button></div>
+<div class="seg" id="seg"><button class="on" onclick="setPane(0)">Pemain</button><button onclick="setPane(1)">Umum</button><button onclick="setPane(2)">Export</button><button onclick="setPane(3)">Import</button></div>
 <div class="pane on" id="p0"><div class="lab"><span>Daftar nick</span><span class="badge" id="cnt">0 pemain</span></div>
 <textarea id="names" oninput="cnt()" spellcheck="false" placeholder="Satu nick per baris"></textarea>
 <div class="s" style="margin-top:6px">Satu nick per baris. Penulisan huruf besar atau kecil tidak berpengaruh.</div>
@@ -645,14 +651,14 @@ function skIcon(s){const b=s=="overall"||SKBAD[s]?"":liveImgBase();return b?'<im
 function skFb(el,s){SKBAD[s]=1;const sp=document.createElement("span");sp.className="ski e";sp.textContent=SKEMO[s];el.replaceWith(sp)}
 
 function tabs(){$("tabs").innerHTML=SK.map(s=>`<button class="${s==cur?"on":""}" onclick="cur='${s}';tabs();render();refresh()">${skIcon(s)}<span>${s}</span></button>`).join("");
- $("drwl").innerHTML=[["evt","\uD83D\uDD14 Notification"],["rank","\uD83C\uDF96\uFE0F Rangking"],["cmp","\u2694\uFE0F Compare"],["calc","\uD83D\uDCDF Calculator"],["share","\u2197 Share"],["log","\uD83D\uDCDC Changelog"],["cus","\uD83D\uDCAC Custom"],["set","\u2699\uFE0F Setting"]].filter(function(t){return (t[0]!="set"&&t[0]!="cus")||(!VIEW&&canEdit())}).map(function(t){const sp=t[1].indexOf(" ");return '<button class="dit'+(cur==t[0]?" on":"")+'" onclick="menuGo(\''+t[0]+'\')"><i>'+t[1].slice(0,sp)+'</i>'+t[1].slice(sp+1)+(t[0]=="evt"?'<b id="bb"></b>':"")+'</button>'}).join("");
+ $("drwl").innerHTML=[["evt","\uD83D\uDD14 Notification"],["rank","\uD83C\uDF96\uFE0F Rangking"],["cmp","\u2694\uFE0F Compare"],["calc","\uD83D\uDCDF Calculator"],["share","\u2197 Share"],["log","\uD83D\uDCDC Changelog"],["cus","\uD83D\uDCAC Custom"],["set","\u2699\uFE0F Setting"]].filter(function(t){return (t[0]!="set"&&t[0]!="cus"&&t[0]!="log")||(!VIEW&&canEdit())}).map(function(t){const sp=t[1].indexOf(" ");return '<button class="dit'+(cur==t[0]?" on":"")+'" onclick="menuGo(\''+t[0]+'\')"><i>'+t[1].slice(0,sp)+'</i>'+t[1].slice(sp+1)+(t[0]=="evt"?'<b id="bb"></b>':"")+'</button>'}).join("");
  $("hcorner").innerHTML='<button class="cbtn keep cdb'+(cur=="cd"?" on":"")+'" aria-label="Countdown" title="Countdown" onclick="cur=\'cd\';tabs();render()">'+CLOCKSVG+'<span class="cbl">Countdown</span></button><button class="cbtn keep'+(cur=="quick"?" on":"")+'" aria-label="Cari pemain" title="Cari pemain" onclick="cur=\'quick\';tabs();render();refresh()">'+MAGSVG+'</button><button class="cbtn adm'+(cur=="admin"?" on":"")+'" aria-label="Login admin" title="'+(AUTH.admin&&!AUTH.open?"Admin (sudah masuk)":"Login admin")+'" onclick="cur=\'admin\';tabs();render();refresh()">'+avatarHtml()+(AUTH.admin&&!AUTH.open?'<i class="ok"></i>':"")+'</button><button class="cbtn keep mn'+(NAVT.some(function(t){return t[0]==cur})?" on":"")+'" aria-label="Menu" title="Menu" onclick="menuOpen()">'+MENUSVG+'</button>';badge();admBadge()}
 
 function menuOpen(){const b=document.querySelector("#hcorner .mn"),p=document.querySelector("#drw .pn");if(b){const r=b.getBoundingClientRect();p.style.top=Math.round(r.bottom+8)+"px";p.style.right=Math.max(8,Math.round(innerWidth-r.right))+"px"}$("drw").classList.add("on")}
 
 function menuClose(){$("drw").classList.remove("on")}
 
-function menuGo(k){menuClose();if(k=="cmp"){openCmp();return}if(k=="evt"){showEvents();return}if(k=="set"){openSet();return}if(k=="cus"){showCustom();return}if(k=="log"){showChangelog(false);return}cur=k;tabs();render();refresh()}
+function menuGo(k){menuClose();if(k=="cmp"){openCmp();return}if(k=="evt"){showEvents();return}if(k=="set"){openSet();return}if(k=="cus"){showCustom();return}if(k=="log"){if(!VIEW&&canEdit())showChangelog(false);return}cur=k;tabs();render();refresh()}
 
 addEventListener("keydown",function(e){if(e.key=="Escape"&&$("drw").classList.contains("on")){e.stopImmediatePropagation();menuClose()}},true)
 
@@ -690,9 +696,9 @@ function profPut(p){try{localStorage.prof=JSON.stringify(p)}catch(e){return fals
 
 function avatarHtml(){const p=profGet();return '<span class="avi">'+(p.img?'<img alt="" src="'+p.img+'">':PSVG)+'</span>'}
 
-function profRefresh(){$("pavbig").innerHTML=avatarHtml();$("profn").value=profGet().n;tabs()}
+function profRefresh(){$("pavbig").innerHTML=avatarHtml();$("profn").value=admName();tabs()}
 
-function profSaveName(){const p=profGet();p.n=$("profn").value.trim().slice(0,24);profPut(p);admBadge();$("profmsg").textContent="Nama disimpan di perangkat ini."}
+function profSaveName(){if(AUTH.user&&AUTH.user.n){$("profn").value=AUTH.user.n;return}const p=profGet();p.n=$("profn").value.trim().slice(0,24);profPut(p);admBadge();$("profmsg").textContent="Nama disimpan di perangkat ini."}
 
 function profClear(){const p=profGet();p.img="";profPut(p);profRefresh();$("profmsg").textContent="Foto dihapus."}
 
@@ -903,7 +909,14 @@ function cropSave(){if(!CR.im)return;const tg=CR.tgt,O=tg?128:192,k=O/(2*CR.R),c
  addEventListener("keydown",function(e){if(e.key=="Escape"&&$("crop").classList.contains("on")){e.stopImmediatePropagation();cropClose()}},true)})();
 
 /* --- Peran: admin atau pengunjung (hanya melihat) --- */
-let AUTH={cfg:null,pub:null,admin:false,open:true};
+let AUTH={cfg:null,pub:null,admin:false,open:true,user:null,hits:[]};
+
+/* admin.json: format lama (satu akun) atau {v:2,admins:[{n,iter,salt,hash}]} untuk banyak admin */
+function admNorm(j){if(!j||typeof j!="object")return null;const raw=Array.isArray(j.admins)?j.admins:(j.hash?[j]:[]),out=[];
+ raw.forEach(function(a){if(a&&a.hash&&a.salt&&+a.iter>=100000&&out.length<20)out.push({n:String(a.n||a.name||"").trim().slice(0,24),iter:+a.iter,salt:String(a.salt),hash:String(a.hash)})});
+ return out.length?{v:2,admins:out}:null}
+
+function admName(){return AUTH.user&&AUTH.user.n?AUTH.user.n:profGet().n}
 
 function canEdit(){return !VIEW&&(AUTH.admin||AUTH.open)}
 
@@ -922,16 +935,16 @@ async function authInit(){
  if(VIEW){AUTH.open=false;applyRole();return}
  let cfg=null;
  try{const r=await fetch("admin.json",{cache:"no-store"});
-  if(r.ok){const j=await r.json();if(j&&j.hash&&j.salt&&j.iter>=100000)cfg=j}
+  if(r.ok){cfg=admNorm(await r.json())}
   else if(r.status!==404)throw new Error("x")}
- catch(e){try{cfg=JSON.parse(localStorage.admcfg||"null")}catch(x){}}
+ catch(e){try{cfg=admNorm(JSON.parse(localStorage.admcfg||"null"))}catch(x){}}
  try{if(cfg)localStorage.admcfg=JSON.stringify(cfg);else localStorage.removeItem("admcfg")}catch(e){}
  AUTH.cfg=cfg;AUTH.open=!cfg;
  try{const r=await fetch("players.txt",{cache:"no-store"});
   if(r.ok){const ns=[],seen=new Set();let lw=0;
    (await r.text()).split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;if(l[0]=="#"){if(/^#\s*lw\s*=\s*1/i.test(l))lw=1;return}const k=l.toLowerCase();if(!seen.has(k)){seen.add(k);ns.push(l)}});
    if(ns.length)AUTH.pub={names:cleanNames(ns),lw:lw}}}catch(e){}
- try{const tok=sessionStorage.adm;AUTH.admin=!!(cfg&&tok&&sameB(unb64(tok),unb64(cfg.hash)))}catch(e){AUTH.admin=false}
+ try{const tok=sessionStorage.adm,u=cfg&&tok?cfg.admins.find(function(a){return sameB(unb64(tok),unb64(a.hash))}):null;AUTH.admin=!!u;AUTH.user=u||null}catch(e){AUTH.admin=false;AUTH.user=null}
  applyRole()}
 
 function applyRole(){const ro=!canEdit();
@@ -940,32 +953,45 @@ function applyRole(){const ro=!canEdit();
 
 function roleChanged(){applyRole();loadCfg();data={};cmpOpts();tabs();render();refresh();liveSchedule();renderAdmin()}
 
-function renderAdmin(){const a=AUTH;$("pavbig").innerHTML=avatarHtml();$("profn").value=profGet().n;
+function renderAdmin(){const a=AUTH,fixed=!!(a.user&&a.user.n);$("pavbig").innerHTML=avatarHtml();$("profn").value=admName();$("profn").disabled=fixed;
+ $("profmsg").textContent=fixed?"Nama diatur dari akun admin (admin.json). Foto hanya tersimpan di perangkat ini.":"Foto dan nama hanya tersimpan di perangkat ini.";
+ if(a.cfg&&a.admin&&!$("admold").value)$("admold").value=JSON.stringify(a.cfg);
  $("admst").textContent=a.open?"password belum diatur":a.admin?"masuk sebagai admin":"belum masuk";
  $("admlogin").style.display=(!a.open&&!a.admin)?"block":"none";
  $("admpanel").style.display=(a.open||a.admin)?"block":"none";
  $("admout1").style.display=a.open?"none":"";
- $("admopen").textContent=a.open?"Password admin belum diatur, jadi semua pengunjung masih bisa mengubah pengaturan. Buat password di bawah, lalu simpan hasilnya sebagai admin.json di repositori.":"Anda masuk sebagai admin. Pengaturan dan semua perubahan data aktif."}
+ $("admopen").textContent=a.open?"Password admin belum diatur, jadi semua pengunjung masih bisa mengubah pengaturan. Buat password di bawah, lalu simpan hasilnya sebagai admin.json di repositori.":"Anda masuk sebagai admin"+(a.user&&a.user.n?" ("+a.user.n+")":"")+". Pengaturan dan semua perubahan data aktif."}
+
+function admEnter(a){try{localStorage.admfail="0";sessionStorage.adm=a.hash}catch(e){}AUTH.admin=true;AUTH.user=a;AUTH.hits=[];$("admpw").value="";$("admmsg").textContent="";$("admpick").innerHTML="";roleChanged()}
+
+function admPick(i){const a=AUTH.hits[+i];if(a)admEnter(a)}
 
 async function admLogin(){if(AUTH.open||AUTH.admin)return;
  const msg=$("admmsg"),pw=$("admpw").value,lk=+localStorage.admlk||0;
  if(Date.now()<lk){msg.textContent="Terlalu banyak percobaan. Coba lagi dalam "+Math.ceil((lk-Date.now())/1000)+" detik.";return}
  if(!pw){msg.textContent="Isi password dulu.";return}
- msg.textContent="Memeriksa...";
- try{const hs=await pbk(pw,unb64(AUTH.cfg.salt),AUTH.cfg.iter);
-  if(sameB(hs,unb64(AUTH.cfg.hash))){try{localStorage.admfail="0";sessionStorage.adm=b64(hs)}catch(e){}AUTH.admin=true;$("admpw").value="";msg.textContent="";roleChanged()}
-  else{const n=(+localStorage.admfail||0)+1;try{localStorage.admfail=String(n);if(n>=5)localStorage.admlk=String(Date.now()+30000*Math.min(10,n-4))}catch(e){}
-   msg.textContent=n>=5?"Password salah. Login dikunci sementara.":"Password salah ("+n+" dari 5)."}}
+ msg.textContent="Memeriksa...";$("admpick").innerHTML="";
+ try{const acs=AUTH.cfg.admins,res=await Promise.all(acs.map(function(a){return pbk(pw,unb64(a.salt),a.iter)})),hits=acs.filter(function(a,i){return sameB(res[i],unb64(a.hash))});
+  if(hits.length==1){admEnter(hits[0]);return}
+  if(hits.length>1){AUTH.hits=hits;try{localStorage.admfail="0"}catch(e){}msg.textContent="Password ini dipakai beberapa admin. Pilih nama Anda:";
+   $("admpick").innerHTML=hits.map(function(a,i){return '<button class="a" data-i="'+i+'" onclick="admPick(this.dataset.i)">'+esc(a.n||"Admin "+(i+1))+'</button>'}).join("");return}
+  const n=(+localStorage.admfail||0)+1;try{localStorage.admfail=String(n);if(n>=5)localStorage.admlk=String(Date.now()+30000*Math.min(10,n-4))}catch(e){}
+  msg.textContent=n>=5?"Password salah. Login dikunci sementara.":"Password salah ("+n+" dari 5)."}
  catch(e){msg.textContent=e.message}}
 
-function admLogout(){try{sessionStorage.removeItem("adm")}catch(e){}AUTH.admin=false;roleChanged()}
+function admLogout(){try{sessionStorage.removeItem("adm")}catch(e){}AUTH.admin=false;AUTH.user=null;roleChanged()}
 
-async function admMake(){const a=$("admnew").value,b=$("admnew2").value,m=$("admmsg2");
+async function admMake(){const nm=$("admnm").value.split(",").map(function(s){return s.trim().slice(0,24)}).filter(Boolean).filter(function(s,i,a){return a.findIndex(function(x){return x.toLowerCase()==s.toLowerCase()})==i}).slice(0,10),a=$("admnew").value,b=$("admnew2").value,m=$("admmsg2");
+ if(!nm.length){m.textContent="Isi nama admin dulu. Beberapa nama (dipisah koma) boleh memakai password yang sama.";return}
  if(a.length<8){m.textContent="Password minimal 8 karakter. Lebih panjang lebih aman.";return}
  if(a!==b){m.textContent="Ulangi password tidak sama.";return}
- try{const salt=crypto.getRandomValues(new Uint8Array(16)),iter=210000,hs=await pbk(a,salt,iter);
-  $("admout").value=JSON.stringify({v:1,iter:iter,salt:b64(salt),hash:b64(hs)},null,1);
-  $("admnew").value="";$("admnew2").value="";m.textContent="Buat file admin.json di repositori (sejajar dengan index.html), tempel isi di atas, lalu commit."}
+ let acs=[];const old=$("admold").value.trim();
+ if(old){try{const c=admNorm(JSON.parse(old));if(!c)throw 0;acs=c.admins.slice()}catch(e){m.textContent="admin.json yang ada tidak bisa dibaca. Kosongkan kotaknya untuk memulai dari awal.";return}}
+ acs=acs.filter(function(x){return !nm.some(function(n){return n.toLowerCase()==x.n.toLowerCase()})});
+ if(acs.length+nm.length>20){m.textContent="Maksimal 20 admin.";return}
+ try{for(const n of nm){const salt=crypto.getRandomValues(new Uint8Array(16)),iter=210000,hs=await pbk(a,salt,iter);acs.push({n:n,iter:iter,salt:b64(salt),hash:b64(hs)})}
+  $("admout").value=JSON.stringify({v:2,admins:acs},null,1);$("admnew").value="";$("admnew2").value="";$("admnm").value="";
+  m.textContent="Admin ditambahkan: "+nm.join(", ")+". Total "+acs.length+" admin. Tempel isi di atas ke admin.json di repositori (sejajar dengan index.html), lalu commit."}
  catch(e){m.textContent=e.message}}
 
 function admCopy(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){note(ok)}).catch(function(){prompt("Salin teks ini:",t)});else prompt("Salin teks ini:",t)}
@@ -1199,8 +1225,8 @@ function analysisHtml(d,k){const rows=d.rows.filter(function(r){return r.s!="ove
 
 function cardCanvas(){const d=PD;if(!d)return null;const tp=tplGet(),T=themeOf(tp.theme),W=960,H=700,sc=2,cv=document.createElement("canvas");cv.width=W*sc;cv.height=H*sc;const x=cv.getContext("2d");x.setTransform(sc,0,0,sc,0,0);
  const F=function(w,s){x.font=w+" "+s+"px system-ui,-apple-system,Segoe UI,Roboto,sans-serif"};
- const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
- x.fillStyle=T.glow;x.beginPath();x.arc(W-40,20,170,0,7);x.fill();x.textBaseline="middle";x.textAlign="left";
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);const hasBg=drawBg(x,W,H,tp);
+ if(!hasBg){x.fillStyle=T.glow;x.beginPath();x.arc(W-40,20,170,0,7);x.fill()}x.textBaseline="middle";x.textAlign="left";
  const av=pavImgEl(openK),hav=!!(av&&av.complete&&av.naturalWidth),ox=hav?124:36;
  if(hav){x.save();x.beginPath();x.arc(72,58,36,0,Math.PI*2);x.closePath();x.clip();x.drawImage(av,36,22,72,72);x.restore();x.beginPath();x.arc(72,58,37,0,Math.PI*2);x.lineWidth=3;x.strokeStyle=T.b1;x.stroke()}
  F("800",40);x.fillStyle=T.text;let nm=d.nm;while(x.measureText(nm).width>(hav?520:620)&&nm.length>3)nm=nm.slice(0,-2);if(nm!==d.nm)nm+="...";x.fillText(nm,ox,52);
@@ -1567,26 +1593,51 @@ gold:{bg:["#17120a","#3d2f0f"],glow:"rgba(245,158,11,.25)",sub:"#fcd34d",b1:"#f5
 ocean:{bg:["#04121f","#0b3a5c"],glow:"rgba(14,165,233,.25)",sub:"#7dd3fc",b1:"#0ea5e9",b2:"#22d3ee",bt:"#bae6fd"},
 light:{bg:["#f8fafc","#e2e8f0"],glow:"rgba(99,102,241,.12)",text:"#0f172a",sub:"#4338ca",mut:"#475569",cell:"#1e293b",gold:"#b45309",pos:"#047857",head:"rgba(15,23,42,.08)",alt:"rgba(15,23,42,.04)",tot:"rgba(245,158,11,.18)",foot:"#64748b",badge:"rgba(15,23,42,.1)",bt:"#334155",box:"rgba(15,23,42,.06)",b1:"#6366f1",b2:"#0ea5e9",track:"rgba(15,23,42,.12)"}};
 
-const TPLDEF={title:"",foot:"",theme:"indigo",size:"m",cols:{lv:1,rank:1,xs:1,xe:1,gain:1},tot:1,stamp:1};
+const TPLDEF={title:"",foot:"",theme:"indigo",size:"m",cols:{lv:1,rank:1,xs:1,xe:1,gain:1},tot:1,stamp:1,bgdim:45,bgpos:"c"};
 
 function tplGet(){let o={};try{o=JSON.parse(localStorage.tpl||"{}")}catch(e){}return Object.assign({},TPLDEF,o,{cols:Object.assign({},TPLDEF.cols,o.cols||{})})}
 
+/* --- background gambar dari perangkat (disimpan lokal sebagai JPEG yang sudah diperkecil) --- */
+let TPLBG={u:"",im:null};
+
+function tplBgGet(){let u="";try{u=localStorage.tplbg||""}catch(e){}if(!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)){TPLBG={u:"",im:null};return null}
+ if(TPLBG.u!==u){const im=new Image();TPLBG={u:u,im:im};im.onload=function(){if(cur=="share")renderShare()};im.src=u}
+ return TPLBG.im&&TPLBG.im.complete&&TPLBG.im.naturalWidth?TPLBG.im:null}
+
+function drawBg(x,W,H,tp){const im=tplBgGet();if(!im)return false;
+ const r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r,oy=tp.bgpos=="t"?0:tp.bgpos=="b"?H-h:(H-h)/2;
+ x.drawImage(im,(W-w)/2,oy,w,h);const d=Math.max(0,Math.min(90,+tp.bgdim))/100;
+ x.fillStyle=tp.theme=="light"?"rgba(255,255,255,"+d+")":"rgba(5,8,18,"+d+")";x.fillRect(0,0,W,H);return true}
+
+async function tplBgPick(inp){if(!canEdit())return;const f=inp.files&&inp.files[0];inp.value="";const m=$("tbgm");if(!f)return;
+ if(!/^image\//.test(f.type)){m.textContent="Pilih file gambar (JPG, PNG, atau WebP).";return}
+ try{const bm=await createImageBitmap(f);let url="",ok=false;
+  for(const q of [[1600,.82],[1280,.72],[960,.62]]){const sc=Math.min(1,q[0]/Math.max(bm.width,bm.height)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(bm.width*sc));cv.height=Math.max(1,Math.round(bm.height*sc));
+   const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bm,0,0,cv.width,cv.height);url=cv.toDataURL("image/jpeg",q[1]);
+   try{localStorage.tplbg=url;ok=true;break}catch(e){}}
+  if(!ok){m.textContent="Penyimpanan perangkat penuh. Coba gambar yang lebih kecil.";return}
+  tplLoad();if(cur=="share")renderShare()}
+ catch(e){m.textContent="Gambar tidak bisa dibaca."}}
+
+function tplBgDel(){if(!canEdit())return;try{localStorage.removeItem("tplbg")}catch(e){}tplLoad();if(cur=="share")renderShare()}
+
 function themeOf(t){return Object.assign({},THEMES.indigo,THEMES[t]||{})}
 
-function tplLoad(){const t=tplGet();$("ttl").value=t.title;$("tfo").value=t.foot;$("tth").value=t.theme;$("tsz").value=t.size;["lv","rank","xs","xe","gain"].forEach(function(k){$("tc_"+k).checked=!!t.cols[k]});$("ttot").checked=!!t.tot;$("tstm").checked=!!t.stamp}
+function tplLoad(){const t=tplGet();$("ttl").value=t.title;$("tfo").value=t.foot;$("tth").value=t.theme;$("tsz").value=t.size;["lv","rank","xs","xe","gain"].forEach(function(k){$("tc_"+k).checked=!!t.cols[k]});$("ttot").checked=!!t.tot;$("tstm").checked=!!t.stamp;$("tbgd").value=String(t.bgdim);$("tbgp").value=t.bgpos;$("tbgv").textContent=t.bgdim+"%";
+ let u="";try{u=localStorage.tplbg||""}catch(e){}$("tbgm").textContent=u?"Background aktif ("+Math.round(u.length*0.75/1024)+" KB). Gambar diperkecil otomatis dan hanya tersimpan di perangkat ini.":"Belum ada background. Pilih gambar dari galeri atau file perangkat."}
 
-function tplChange(){if(!canEdit())return;const t={title:$("ttl").value.trim(),foot:$("tfo").value.trim(),theme:$("tth").value,size:$("tsz").value,cols:{},tot:$("ttot").checked?1:0,stamp:$("tstm").checked?1:0};
+function tplChange(){if(!canEdit())return;const t={title:$("ttl").value.trim(),foot:$("tfo").value.trim(),theme:$("tth").value,size:$("tsz").value,cols:{},tot:$("ttot").checked?1:0,stamp:$("tstm").checked?1:0,bgdim:+$("tbgd").value,bgpos:$("tbgp").value};$("tbgv").textContent=$("tbgd").value+"%";
  ["lv","rank","xs","xe","gain"].forEach(function(k){t.cols[k]=$("tc_"+k).checked?1:0});
  try{localStorage.tpl=JSON.stringify(t)}catch(e){}if(cur=="share")renderShare()}
 
-function tplReset(){if(!canEdit())return;localStorage.removeItem("tpl");tplLoad();if(cur=="share")renderShare()}
+function tplReset(){if(!canEdit())return;localStorage.removeItem("tpl");localStorage.removeItem("tplbg");tplLoad();if(cur=="share")renderShare()}
 
 function drawShare(rows,d){const cv=$("shc"),R=d.R,tp=tplGet(),T=themeOf(tp.theme),sc=2,W=960,rowH={s:38,m:42,l:46}[tp.size]||42,top=132,n=rows?rows.length:0,mode=$("hc").value,showTot=!!tp.tot,H=rows?top+(n+1+(showTot?1:0))*rowH+64:240;
  cv.width=W*sc;cv.height=H*sc;cv.style.width="100%";cv.style.height="auto";
  const x=cv.getContext("2d");x.setTransform(sc,0,0,sc,0,0);
  const F=function(w,s){x.font=w+" "+s+"px system-ui,-apple-system,Segoe UI,Roboto,sans-serif"};
- const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
- x.fillStyle=T.glow;x.beginPath();x.arc(W-40,20,150,0,7);x.fill();
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);const hasBg=drawBg(x,W,H,tp);
+ if(!hasBg){x.fillStyle=T.glow;x.beginPath();x.arc(W-40,20,150,0,7);x.fill()}
  x.textBaseline="middle";const ttl=tp.title||"Curse of Aros - XP Tracker";
  if(!rows){F("800",30);x.fillStyle=T.text;x.textAlign="left";x.fillText(ttl,28,44);F("600",20);x.fillStyle=T.gold;x.fillText("Memuat data...",28,120);return}
  let keys=R?["lv","rank","xs","xe","gain"]:["lv","rank","xp"];
@@ -1608,6 +1659,7 @@ function drawShare(rows,d){const cv=$("shc"),R=d.R,tp=tplGet(),T=themeOf(tp.them
  x.fillStyle=T.text;x.textAlign="left";x.fillText(ttl,28,40);
  F("700",21);x.fillStyle=T.sub;x.fillText(d.s.charAt(0).toUpperCase()+d.s.slice(1)+" | "+d.label,28,78);
  F("500",13);x.fillStyle=T.mut;x.fillText((tp.stamp?"Dibuat "+stamp():"")+(cm?(tp.stamp?"  |  ":"")+"compact numbers: K = thousand, M = million, B = billion":""),28,104);
+ if(hasBg){x.fillStyle=tp.theme=="light"?"rgba(255,255,255,.55)":"rgba(5,8,18,.4)";x.fillRect(16,top,W-32,rowH*(n+1+(showTot?1:0)))}
  x.fillStyle=T.head;x.fillRect(16,top,W-32,rowH);
  F("700",13);x.fillStyle=T.mut;x.textAlign="left";x.fillText("#",44,top+rowH/2);x.fillText("NAMA",96,top+rowH/2);x.textAlign="right";heads.forEach(function(t,j){x.fillText(t.toUpperCase(),ex[j],top+rowH/2)});
  const medal=["#f59e0b","#94a3b8","#c2410c"];
@@ -1671,7 +1723,7 @@ function ntToggle(){if($("nt").checked){if(!window.Notification){$("nt").checked
 
 function evList(){try{return JSON.parse(localStorage.evs||"[]")}catch(e){return[]}}
 
-function admBadge(){const el=$("hadm");if(!el)return;const on=AUTH.admin&&!AUTH.open,n=profGet().n;el.textContent=on?"\uD83C\uDF1F Admin"+(n?" | "+n:""):"";el.classList.toggle("on",!!on)}
+function admBadge(){const el=$("hadm");if(!el)return;const on=AUTH.admin&&!AUTH.open,n=admName();el.textContent=on?"\uD83C\uDF1F Admin"+(n?" | "+n:""):"";el.classList.toggle("on",!!on)}
 
 function badge(){const r=+localStorage.evr||0,n=evList().filter(function(e){return e.t>r}).length,b=$("bb"),m=document.querySelector("#hcorner .mn");if(b)b.textContent=n?n+" baru":"";if(m)m.classList.toggle("nb",n>0)}
 
@@ -1760,13 +1812,15 @@ function cwRender(){const ws=cwList(),on=ws.filter(function(w){return w.on}).len
  +'<div class="col"><div class="top"><span>Pesan</span><em id="cwcn"></em></div>'
  +'<input id="cwun" maxlength="80" placeholder="Nama pengirim (opsional, bawaan CoA XP Tracker)" autocomplete="off" style="width:100%;box-sizing:border-box;margin:8px 0" oninput="cwDraft()">'
  +'<textarea id="cwtx" maxlength="2000" placeholder="Tulis pesan di sini (maks. 2000 huruf)" oninput="cwDraft()"></textarea><div class="cwct" id="cwct"></div>'
+ +'<div class="admrow"><button class="a" onclick="document.getElementById(\'cwfi\').click()">\uD83D\uDCCE Lampirkan gambar</button></div><input type="file" id="cwfi" accept="image/*" multiple hidden onchange="cwAddFiles(this)">'
+ +'<div class="tchk"><input type="checkbox" id="cwcmp" onchange="try{localStorage.cwcmp=this.checked?1:0}catch(e){}"><label for="cwcmp">Perkecil otomatis gambar di atas 4 MB (maks. 2048 piksel, JPEG)</label></div><div id="cwfl"></div>'
  +'<div class="tchk"><input type="checkbox" id="cwmn" onchange="cwDraft()"><label for="cwmn">Izinkan mention (@everyone, @peran). Jika mati, mention tidak membunyikan notifikasi.</label></div>'
  +'<button class="cgo" id="cwsend" onclick="cwSend()">Kirim</button><div id="cwres"></div></div>';
- $("cwtx").value=localStorage.cwd||"";$("cwun").value=localStorage.cwu||"";$("cwmn").checked=localStorage.cwm=="1";cwDraft()}
+ $("cwtx").value=localStorage.cwd||"";$("cwun").value=localStorage.cwu||"";$("cwmn").checked=localStorage.cwm=="1";$("cwcmp").checked=localStorage.cwcmp!=="0";cwFl();cwDraft()}
 
 function cwDraft(){try{localStorage.cwd=$("cwtx").value;localStorage.cwu=$("cwun").value;localStorage.cwm=$("cwmn").checked?"1":"0"}catch(e){}
  const n=cwList().filter(function(w){return w.on}).length,len=$("cwtx").value.length;
- $("cwct").textContent=len+" / 2000";$("cwsend").textContent="Kirim ke "+n+" webhook";$("cwsend").disabled=!n||!$("cwtx").value.trim()}
+ $("cwct").textContent=len+" / 2000";$("cwsend").textContent="Kirim ke "+n+" webhook";$("cwsend").disabled=!n||(!$("cwtx").value.trim()&&!CWF.length)}
 
 function cwAdd(){if(!cwOk())return;const u=$("cwur").value.trim(),msg=$("cwam"),ws=cwList();
  if(!WHRE.test(u)){msg.textContent="URL tidak valid. Formatnya https://discord.com/api/webhooks/ID/TOKEN.";return}
@@ -1781,6 +1835,35 @@ function cwTog(id,v){if(!cwOk())return;const ws=cwList();ws.forEach(function(w){
 function cwDel(id){if(!cwOk())return;const w=cwList().find(function(x){return x.id==id});if(!w||!confirm('Hapus webhook "'+w.n+'" dari daftar?'))return;
  cwPut(cwList().filter(function(x){return x.id!=id}));const d=[$("cwtx").value,$("cwun").value,$("cwmn").checked];cwRender();$("cwtx").value=d[0];$("cwun").value=d[1];$("cwmn").checked=d[2];cwDraft()}
 
+/* --- lampiran gambar (multipart/form-data: payload_json + files[n]) --- */
+let CWF=[];const CW_MAX=10,CW_ONE=20*1048576,CW_ALL=24*1048576;
+
+function cwSz(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+
+async function cwPrep(f){let blob=f,name=String(f.name||"gambar").replace(/[\\/:*?"<>|]/g,"_").slice(-80)||"gambar";
+ if($("cwcmp").checked&&f.type!="image/gif"&&f.size>4*1048576&&typeof createImageBitmap=="function"){try{const bm=await createImageBitmap(f),sc=Math.min(1,2048/Math.max(bm.width,bm.height)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(bm.width*sc));cv.height=Math.max(1,Math.round(bm.height*sc));
+  const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bm,0,0,cv.width,cv.height);
+  const b2=await new Promise(function(r){cv.toBlob(r,"image/jpeg",.85)});if(b2&&b2.size<f.size){blob=b2;name=name.replace(/\.[^.]+$/,"")+".jpg"}}catch(e){}}
+ return{name:name,blob:blob,size:blob.size,url:URL.createObjectURL(blob)}}
+
+async function cwAddFiles(inp){if(!cwOk())return;const fs=Array.from(inp.files||[]);inp.value="";const msg=$("cwam");let bad=[];
+ for(const f of fs){if(!/^image\//.test(f.type)){bad.push(f.name+": bukan gambar");continue}
+  if(CWF.length>=CW_MAX){bad.push("Maksimal "+CW_MAX+" gambar per pesan");break}
+  const p=await cwPrep(f);
+  if(p.size>CW_ONE){URL.revokeObjectURL(p.url);bad.push(f.name+": lebih dari 20 MB");continue}
+  if(CWF.reduce(function(a,x){return a+x.size},0)+p.size>CW_ALL){URL.revokeObjectURL(p.url);bad.push(f.name+": total melebihi 24 MB");continue}
+  CWF.push(p)}
+ cwFl();cwDraft();if(bad.length)note(bad.slice(0,3).join(". "))}
+
+function cwFdel(i){const x=CWF.splice(+i,1)[0];if(x)URL.revokeObjectURL(x.url);cwFl();cwDraft()}
+
+function cwFlClear(){CWF.forEach(function(x){URL.revokeObjectURL(x.url)});CWF=[];cwFl()}
+
+function cwFl(){const el=$("cwfl");if(!el)return;
+ el.innerHTML=CWF.length?CWF.map(function(x,i){return '<div class="cwf"><img alt="" src="'+x.url+'"><span>'+esc(x.name)+'<small>'+cwSz(x.size)+'</small></span><button class="a danger" data-i="'+i+'" onclick="cwFdel(this.dataset.i)">\u2715</button></div>'}).join("")+'<div class="s">'+CWF.length+' gambar, '+cwSz(CWF.reduce(function(a,x){return a+x.size},0))+'. Batas Discord: '+CW_MAX+' gambar per pesan dan 20 MB per file.</div>':""}
+
+function cwBuild(body,files){if(!files.length)return body;const fd=new FormData();fd.append("payload_json",JSON.stringify(body));files.forEach(function(f,i){fd.append("files["+i+"]",f.blob,f.name)});return fd}
+
 async function cwPost(w,body){try{const r=await dReq("POST",w.u,body);if(r&&r.ok)return{ok:true};return{ok:false,s:r?r.status:"jaringan"}}catch(e){return{ok:false,s:"jaringan"}}}
 
 async function cwTest(id){if(!cwOk())return;const w=cwList().find(function(x){return x.id==id});if(!w)return;
@@ -1788,11 +1871,11 @@ async function cwTest(id){if(!cwOk())return;const w=cwList().find(function(x){re
  $("cwam").textContent=(r.ok?"Tes terkirim ke ":"Tes gagal ke ")+w.n+(r.ok?".":" (kode "+r.s+").")}
 
 async function cwSend(){if(!cwOk())return;const ws=cwList().filter(function(w){return w.on}),txt=$("cwtx").value.trim();
- if(!ws.length||!txt)return;const btn=$("cwsend"),res=$("cwres");btn.disabled=true;res.innerHTML="";
- const body={username:($("cwun").value.trim()||"CoA XP Tracker").slice(0,80),content:txt.slice(0,2000)};if(!$("cwmn").checked)body.allowed_mentions={parse:[]};
+ const files=CWF.slice();if(!ws.length||(!txt&&!files.length))return;const btn=$("cwsend"),res=$("cwres");btn.disabled=true;res.innerHTML="";
+ const body={username:($("cwun").value.trim()||"CoA XP Tracker").slice(0,80)};if(txt)body.content=txt.slice(0,2000);if(!$("cwmn").checked)body.allowed_mentions={parse:[]};
  let ok=0;
- for(const w of ws){const r=await cwPost(w,body);const row=document.createElement("div");row.className=r.ok?"cwok":"cwno";row.textContent=(r.ok?"\u2713 Terkirim: ":"\u2717 Gagal (kode "+r.s+"): ")+w.n;res.appendChild(row);if(r.ok)ok++;await sleep(300)}
- note(ok==ws.length?"Pesan terkirim ke "+ok+" webhook.":ok+" dari "+ws.length+" webhook berhasil.");cwDraft()}
+ for(const w of ws){const r=await cwPost(w,cwBuild(body,files));const row=document.createElement("div");row.className=r.ok?"cwok":"cwno";row.textContent=(r.ok?"\u2713 Terkirim: ":"\u2717 Gagal (kode "+r.s+"): ")+w.n;res.appendChild(row);if(r.ok)ok++;await sleep(300)}
+ note(ok==ws.length?"Pesan terkirim ke "+ok+" webhook.":ok+" dari "+ws.length+" webhook berhasil.");if(ok==ws.length&&files.length)cwFlClear();cwDraft()}
 
 /* --- Hitung mundur reset harian, mingguan, bulanan --- */
 function resetTimes(now){const d0=dayStart(now),d=new Date(d0),w=new Date(d);w.setDate(d.getDate()-((d.getDay()+6)%7)+7);return{d:d0+864e5,w:+w,m:+new Date(d.getFullYear(),d.getMonth()+1,1,RESET_H),y:+new Date(d.getFullYear()+1,0,1,RESET_H)}}
@@ -1885,7 +1968,8 @@ function liveInit(){liveSchedule();const c=liveCfg();if(!VIEW&&c.on&&WHRE.test(c
 function sleep(ms){return new Promise(function(z){setTimeout(z,ms)})}
 
 async function dReq(method,url,body){for(let a=0;a<3;a++){
-  const r=await fetch(url,{method:method,headers:body?{"Content-Type":"application/json"}:undefined,body:body?JSON.stringify(body):undefined});
+  const fd=typeof FormData!="undefined"&&body instanceof FormData;
+  const r=await fetch(url,{method:method,headers:body&&!fd?{"Content-Type":"application/json"}:undefined,body:body?(fd?body:JSON.stringify(body)):undefined});
   if(r.status==429){let w=2;try{const j=await r.json();w=Math.min(15,Math.max(1,j.retry_after||2))}catch(e){}await sleep(w*1000);continue}
   return r}
  return null}
@@ -1968,17 +2052,17 @@ function viewLink(){const o={n:names(),l:$("lw").checked?1:0},b=btoa(unescape(en
    18. RIWAYAT PERUBAHAN (CHANGELOG)
    Riwayat perubahan aplikasi dan jendela Apa yang baru.
    ============================================================ */
-const CL=[{"v":88,"d":"17 Des 2026","t":["Countdown kini punya tab sendiri (ikon jam di kiri tombol Cari) berisi kartu hitung mundur reset harian, mingguan, bulanan, dan tahunan beserta bilah kemajuan dan jam analog.","Ganti nama pemain: Setting > Pemain > Ganti nama pemain memindahkan riwayat XP dan gain nama lama ke nama baru (juga foto, catatan level, dan notifikasi). Catatan disimpan sebagai aliases.json agar pengunjung dan GitHub Actions ikut memindahkan riwayat.","Deteksi ganti nama otomatis: pemain yang hilang dari highscore overall dicocokkan dengan nama baru berdasarkan XP dan rank, lalu riwayatnya dipindahkan. Kasus yang meragukan tampil sebagai saran di Setting > Pemain.","Laporan tahunan: ringkasan tahunan dengan rincian gain per bulan, periode Rangking Tahun ini dan Tahun lalu, hitung mundur reset tahunan, dan pengiriman otomatis ke Discord setiap 1 Januari pukul 06.00."]},{"v":87,"d":"17 Des 2026","t":["Tab skill kini memakai ikon yang sama dengan laporan Discord: gambar dari folder .github/skill/ di repositori (melee.png, magic.png, dan seterusnya), atau emoji bila gambar tidak ada. Overall selalu \uD83C\uDF1F."]},{"v":86,"d":"17 Des 2026","t":["Animasi saat hitung mundur habis: kotak yang mencapai nol berdenyut dengan cahaya emas, memercikkan bintang, menampilkan \u2728 RESET! selama 6 detik, lalu hitungan berikutnya berjalan. Animasi dimatikan jika perangkat memakai mode kurangi gerakan."]},{"v":85,"d":"17 Des 2026","t":["Baru: hitung mundur reset harian, mingguan, dan bulanan di header (reset pukul 06.00). Ketuk salah satu untuk melihat waktu reset berikutnya. Angka berubah kuning saat tinggal kurang dari 1 jam."]},{"v":84,"d":"17 Des 2026","t":["Teks kustom di laporan harian dan rank live dihapus.","Fitur baru khusus admin: menu \uD83D\uDCAC Custom untuk mengirim teks bebas ke satu atau beberapa webhook Discord sekaligus (tambah, aktifkan, tes, hapus webhook).","Nama Overall di laporan live kini \uD83C\uDF1F Overall (tanpa gambar)."]},{"v":83,"d":"17 Des 2026","t":["Laporan rank live: nama tiap skill kini bisa memakai gambar dari folder .github/skill/ di repositori (overall.png, melee.png, dan seterusnya). Skill tanpa gambar memakai emoji. Laporan dipecah menjadi 2 pesan karena batas 10 embed per pesan Discord."]},{"v":82,"d":"17 Des 2026","t":["Reset harian, mingguan, dan bulanan kini pukul 06.00 WIB (sebelumnya 00.00): laporan harian berisi gain 06.00 sampai 06.00 yang baru berakhir, mingguan mulai Senin 06.00, bulanan mulai tanggal 1 pukul 06.00. Kolom Hari ini, Minggu ini, dan Bulan ini di seluruh aplikasi ikut memakai batas ini.","Laporan harian, mingguan, dan bulanan otomatis kini dicek tiap menit selama aplikasi terbuka, jadi terkirim tepat setelah reset tanpa perlu memuat ulang.","Baru: teks kustom untuk webhook laporan harian dan webhook rank live (Setting > Umum), dengan kode seperti {tanggal}, {total}, {top}, {waktu}, dan {gain_hari}."]},{"v":81,"d":"17 Des 2026","t":["Perbaikan laporan harian, mingguan, dan bulanan: riwayat XP kini menyimpan satu titik per jam (dan satu per hari untuk data lebih dari 3 hari). Sebelumnya titik terakhir terus tergeser, sehingga setelah pergantian hari laporan Kemarin bisa berisi gain hari sebelumnya (kemarin lusa) atau kosong. Perbaikan berlaku untuk data yang direkam mulai sekarang."]},{"v":80,"d":"15 Des 2026","t":["Admin kini bisa menambah foto untuk tiap pemain (tab Admin > Foto pemain), lengkap dengan pemotong gambar. Foto tampil di detail pemain, kartu profil (PNG), dan Compare. Salin avatars.json ke repositori agar pengunjung ikut melihatnya."]},{"v":79,"d":"15 Des 2026","t":["Kalkulator dirapikan: kartu utama (pemain, skill, XP, target) dengan bar progres bercahaya dan dua kartu hasil besar (Level saat ini dan XP ke target). Opsi lanjutan, Boost XP, dan Relic of Wisdom kini lipat (tap untuk membuka)."]},{"v":78,"d":"15 Des 2026","t":["Perbaikan Compare: pilihan Pemain B tidak terisi karena bentrok ID dengan kotak centang Uraikan ke bahan dasar di Kalkulator. ID dipisah sehingga Pemain B kini terisi dan bisa dipilih."]},{"v":77,"d":"15 Des 2026","t":["Pilih pemain di Compare dirombak: tiga slot berwarna (A, B, C opsional), kolom cari nama, dan daftar pemain berbentuk chip yang cukup diketuk. Tombol Bandingkan baru aktif saat minimal 2 pemain dipilih."]},{"v":76,"d":"15 Des 2026","t":["Tampilan Compare diperbarui: kartu pemain dengan avatar, mahkota untuk XP overall tertinggi, bar unggul, banner ringkasan, dan Duel per skill (bar adu untuk 2 pemain, bar sejajar untuk 3 pemain)."]},{"v":75,"d":"15 Des 2026","t":["Setting dipindah ke paling bawah menu, di bawah Changelog."]},{"v":74,"d":"15 Des 2026","t":["Pengaturan diganti nama menjadi Setting (\u2699\uFE0F) dan masuk ke menu, tepat di bawah Share, hanya tampil saat masuk sebagai admin."]},{"v":73,"d":"15 Des 2026","t":["Saat masuk sebagai admin, di bawah deskripsi header tampil \uD83C\uDF1F Admin | Nama Admin. Nama diambil dari kolom Nama tampilan di tab Admin."]},{"v":72,"d":"15 Des 2026","t":["Urutan menu: Notification, Rangking, Compare, Calculator, Share, Changelog."]},{"v":71,"d":"15 Des 2026","t":["Urutan menu diubah: Notification, Rangking, Compare, Share, Calculator, Changelog. Ikon Changelog diganti \uD83D\uDCDC."]},{"v":70,"d":"15 Des 2026","t":["Menu kecil kini berisi enam fitur: Calculator, Rangking, Share, Compare, Notification (\uD83D\uDD14, dulu tombol Notif), dan Changelog (\uD83D\uDCDC). Titik oranye muncul di tombol garis tiga saat ada notifikasi baru."]},{"v":69,"d":"15 Des 2026","t":["Empat fitur (Calculator, Rangking, Share, Compare) dipindah ke menu kecil di bawah tombol garis tiga (pojok kanan atas), terbuka ke bawah dan ke kiri."]},{"v":68,"d":"15 Des 2026","t":["Nama tab diubah: Calculator \uD83D\uDCDF, Rangking \uD83C\uDF96\uFE0F, Share \u2197, dan Compare \u2694\uFE0F."]},{"v":68,"d":"15 Des 2026","t":["Pengiriman otomatis webhook Discord (laporan live dan laporan harian, mingguan, bulanan) kini tetap berjalan tanpa login admin selama webhook sudah diatur di perangkat itu. Mengubah pengaturan, Kirim sekarang, tes, dan Hapus pesan live tetap khusus admin."]},{"v":67,"d":"15 Des 2026","t":["Foto profil kini bisa disesuaikan sebelum disimpan: geser untuk mengatur posisi, zoom dengan penggeser, roda mouse, atau cubit, dan putar 90 derajat. Tombol Sesuaikan membuka lagi foto yang sudah tersimpan."]},{"v":66,"d":"15 Des 2026","t":["Tombol Pengaturan di header dihapus dan dipindah ke tab Admin (tombol Pengaturan di panel admin). Tombol Compare baru di header agar semua pengunjung tetap bisa membandingkan pemain tanpa membuka Pengaturan."]},{"v":65,"d":"15 Des 2026","t":["Tab login admin dipindah ke pojok kanan atas dengan foto profil yang bisa diganti dari galeri perangkat. Tab Cari dipindah ke kiri tombol login dengan ikon kaca pembesar."]},{"v":64,"d":"15 Des 2026","t":["Login admin: tab Admin dengan password (disimpan sebagai hash di admin.json). Tanpa login, aplikasi hanya menampilkan data: Pengaturan, import, preset, template, dan webhook terkunci, dan pengunjung membaca daftar nick dari players.txt."]},{"v":63,"d":"13 Des 2026","t":["Tautan baru membuka halaman baca-saja khusus tanpa tombol Keluar."]},{"v":62,"d":"13 Des 2026","t":["Laporan live Discord kini menampilkan tambahan XP hari ini di samping Total XP, contoh 110 (+10), serta gain hari ini, minggu ini, dan bulan ini di bawahnya."]},{"v":61,"d":"13 Des 2026","t":["Opsi baru di Pengaturan: Jaga layar tetap menyala (Wake Lock) agar layar tidak mati selama aplikasi terbuka. Kunci diminta ulang otomatis saat aplikasi terlihat lagi."]},{"v":60,"d":"13 Des 2026","t":["Perbaikan teks ganda pada catatan pengaturan laporan live Discord."]},{"v":59,"d":"13 Des 2026","t":["Judul laporan live Discord diubah menjadi Skill Rank (Live)."]},{"v":58,"d":"13 Des 2026","t":["Laporan live Discord kini selalu satu pesan: satu embed berisi semua skill dengan kolom Lv, Rank, dan XP lengkap (bukan K/M/B), lalu jumlah anggota, total XP, dan total level di bawah. Jika anggota banyak, baris per skill dikurangi otomatis agar tetap muat."]},{"v":57,"d":"13 Des 2026","t":["Format laporan live Discord dikembalikan seperti sebelumnya: satu embed per skill (Overall, Melee, Magic, dst.) dengan kolom Lv, Rank, dan XP lengkap, dibagi otomatis ke beberapa pesan bila perlu, dan ditutup Ringkasan guild."]},{"v":56,"d":"13 Des 2026","t":["Laporan live Discord kini satu pesan: satu embed berisi semua skill (urut Overall, Melee, Magic, dst.) dengan format lebih ringkas (XP dalam K/M/B), ditutup ringkasan jumlah anggota dan total XP. Jika anggota banyak, baris per skill dikurangi otomatis agar tetap muat satu pesan."]},{"v":55,"d":"13 Des 2026","t":["Urutan skill di laporan live Discord: Overall, Melee, Magic, Mining, Smithing, Woodcutting, Crafting, Fishing, Cooking, Tailoring, Alchemy."]},{"v":54,"d":"13 Des 2026","t":["Urutan skill di laporan live Discord: Overall, Mining, Smithing, Woodcutting, Crafting, Fishing, Cooking, Tailoring, Alchemy, lalu Melee dan Magic."]},{"v":53,"d":"13 Des 2026","t":["Webhook Discord laporan live: kirim peringkat overall dan 10 skill (urut sesuai rank pemain di daftar) secara otomatis, ditutup dengan jumlah anggota dan total XP. Pesan lama dihapus dan diganti setiap pembaruan, atau diedit di tempat.","Pengaturan interval 1 sampai 60 menit, tombol Kirim sekarang, dan tombol Hapus pesan live."]},{"v":52,"d":"13 Des 2026","t":["Kode aplikasi dirapikan per kategori fitur (konfigurasi, utilitas, data game, pemuatan, tab, pengaturan, statement, detail pemain, compare, kalkulator, peringkat, bagikan, cari, notifikasi, ringkasan, webhook, changelog, inisialisasi). Tidak ada perubahan perilaku."]},{"v":51,"d":"13 Des 2026","t":["Fitur pencapaian dihapus: tab Pencapaian, pencapaian kustom, kartu pencapaian, dan ringkasannya di detail pemain. Data pencapaian yang tersimpan di perangkat ikut dibersihkan."]},{"v":50,"d":"12 Des 2026","t":["Tab kalkulator, peringkat, bagikan, cari, dan pencapaian dipindah ke header, tepat di samping tombol Pengaturan dan Notif. Deretan tab di bawahnya kini khusus untuk 11 skill."]},{"v":49,"d":"12 Des 2026","t":["Pencapaian kustom: buat pencapaian sendiri dari level, XP, rank, level terendah, atau gain 7 hari. Berlaku per pemain atau untuk guild (semua anggota atau salah satu anggota), dengan tingkat Perunggu sampai Berlian.","Pencapaian kustom ikut tersimpan di backup dan muncul di kartu pencapaian."]},{"v":48,"d":"12 Des 2026","t":["Bagikan kartu pencapaian: gambar kartu per pemain yang bisa dibagikan ke media sosial lewat menu bagikan HP, disimpan sebagai PNG, atau disalin sebagai teks keterangan."]},{"v":47,"d":"12 Des 2026","t":["Pencapaian (achievement): tab baru dengan 32 pencapaian berjenjang Perunggu sampai Berlian untuk level, peringkat, XP, dan aktivitas.","Notifikasi saat pemain meraih pencapaian baru, papan jumlah pencapaian guild, dan ringkasan pencapaian di detail pemain."]},{"v":46,"d":"12 Des 2026","t":["Pemain tidak aktif: tabel di tab Peringkat dengan batas 3, 7, 14, atau 30 hari tanpa gain XP, lengkap dengan waktu terakhir aktif.","Tab Cari: cari pemain mana pun di highscore (maks. 5 nick), per skill atau semua skill, dengan rank, level, XP, dan pemain di atasnya. Bisa langsung ditambahkan ke daftar."]},{"v": 45, "d": "12 Des 2026", "t": ["Riwayat perubahan: halaman \"Apa yang baru\" tampil sekali setelah aplikasi diperbarui, dan bisa dibuka lagi dari Pengaturan."]}, {"v": 44, "d": "12 Des 2026", "t": ["Fitur kamus item dan monster dihapus.", "Angka ringkas memakai satuan Inggris: K (thousand), M (million), B (billion)."]}, {"v": 43, "d": "12 Des 2026", "t": ["Template gambar kustom di tab Bagikan: judul, tema warna, ukuran huruf, kolom, footer, baris total, dan tanggal.", "Tema, judul, dan footer juga dipakai oleh kartu profil."]}, {"v": 42, "d": "12 Des 2026", "t": ["Webhook Discord: kirim laporan gain harian, mingguan, dan bulanan, otomatis atau manual.", "Tombol Kirim ke Discord di jendela ringkasan."]}, {"v": 41, "d": "12 Des 2026", "t": ["Detail pemain: Skill terlemah, Jarak ke Level 120, dan Jarak ke peringkat atas.", "Kartu profil (PNG) yang bisa disimpan atau dibagikan.", "Mode tampilan baca-saja lewat tautan, tanpa mengubah daftar nick penerima."]}, {"v": 40, "d": "12 Des 2026", "t": ["Brewer's Cape juga berlaku di kalkulator melee dan magic.", "Perkiraan bahan alchemy yang didapat dari monster."]}, {"v": 39, "d": "12 Des 2026", "t": ["Brewer's Cape di kalkulator alchemy: perkiraan tanaman dan bahan yang perlu didapat."]}, {"v": 38, "d": "12 Des 2026", "t": ["Tambahan 13 monster dan boss di kalkulator melee dan magic."]}, {"v": 37, "d": "12 Des 2026", "t": ["Skill dengan gain terbanyak tampil di ringkasan harian, mingguan, dan bulanan, lengkap dengan pemain teratas per skill."]}, {"v": 36, "d": "12 Des 2026", "t": ["Ringkasan mingguan dan bulanan seperti ringkasan harian, dengan tombol pindah antar periode.", "Gambar statement lebih ringkas: lebar kolom menyesuaikan dan angka besar diringkas otomatis agar tidak bertabrakan."]}, {"v": 35, "d": "", "t": ["Versi ini dan sebelumnya: tab skill, kalkulator XP dan bahan, boost dan relic, papan peringkat gain, notifikasi naik level, detail pemain, compare, export dan import, backup, serta ringkasan harian."]}];
+const CL=[{"v":92,"d":"18 Des 2026","t":["Template gambar bagikan kini bisa memakai background dari perangkat: pilih gambar, atur kekuatan lapisan penutup dan posisi gambar. Background juga dipakai pada kartu profil dan bisa dihapus kapan saja."]},{"v":91,"d":"17 Des 2026","t":["Custom kini bisa mengirim gambar dari perangkat (sampai 10 gambar per pesan, 20 MB per gambar) ke semua webhook yang dicentang. Gambar di atas 4 MB bisa diperkecil otomatis, dan pesan boleh berisi gambar saja."]},{"v":90,"d":"17 Des 2026","t":["Banyak admin: setiap akun admin menyimpan nama di admin.json bersama hash password-nya. Nama tampil di header saat admin masuk. Beberapa nama boleh berbagi password dan memilih namanya saat masuk. Format admin.json lama tetap bisa dipakai."]},{"v":89,"d":"17 Des 2026","t":["Tab Compare dihapus dari Setting karena sudah ada di menu.","Changelog sekarang hanya bisa dilihat admin: item menu dan jendela Apa yang baru tidak tampil untuk pengunjung."]},{"v":88,"d":"17 Des 2026","t":["Countdown kini punya tab sendiri (ikon jam di kiri tombol Cari) berisi kartu hitung mundur reset harian, mingguan, bulanan, dan tahunan beserta bilah kemajuan dan jam analog.","Ganti nama pemain: Setting > Pemain > Ganti nama pemain memindahkan riwayat XP dan gain nama lama ke nama baru (juga foto, catatan level, dan notifikasi). Catatan disimpan sebagai aliases.json agar pengunjung dan GitHub Actions ikut memindahkan riwayat.","Deteksi ganti nama otomatis: pemain yang hilang dari highscore overall dicocokkan dengan nama baru berdasarkan XP dan rank, lalu riwayatnya dipindahkan. Kasus yang meragukan tampil sebagai saran di Setting > Pemain.","Laporan tahunan: ringkasan tahunan dengan rincian gain per bulan, periode Rangking Tahun ini dan Tahun lalu, hitung mundur reset tahunan, dan pengiriman otomatis ke Discord setiap 1 Januari pukul 06.00."]},{"v":87,"d":"17 Des 2026","t":["Tab skill kini memakai ikon yang sama dengan laporan Discord: gambar dari folder .github/skill/ di repositori (melee.png, magic.png, dan seterusnya), atau emoji bila gambar tidak ada. Overall selalu \uD83C\uDF1F."]},{"v":86,"d":"17 Des 2026","t":["Animasi saat hitung mundur habis: kotak yang mencapai nol berdenyut dengan cahaya emas, memercikkan bintang, menampilkan \u2728 RESET! selama 6 detik, lalu hitungan berikutnya berjalan. Animasi dimatikan jika perangkat memakai mode kurangi gerakan."]},{"v":85,"d":"17 Des 2026","t":["Baru: hitung mundur reset harian, mingguan, dan bulanan di header (reset pukul 06.00). Ketuk salah satu untuk melihat waktu reset berikutnya. Angka berubah kuning saat tinggal kurang dari 1 jam."]},{"v":84,"d":"17 Des 2026","t":["Teks kustom di laporan harian dan rank live dihapus.","Fitur baru khusus admin: menu \uD83D\uDCAC Custom untuk mengirim teks bebas ke satu atau beberapa webhook Discord sekaligus (tambah, aktifkan, tes, hapus webhook).","Nama Overall di laporan live kini \uD83C\uDF1F Overall (tanpa gambar)."]},{"v":83,"d":"17 Des 2026","t":["Laporan rank live: nama tiap skill kini bisa memakai gambar dari folder .github/skill/ di repositori (overall.png, melee.png, dan seterusnya). Skill tanpa gambar memakai emoji. Laporan dipecah menjadi 2 pesan karena batas 10 embed per pesan Discord."]},{"v":82,"d":"17 Des 2026","t":["Reset harian, mingguan, dan bulanan kini pukul 06.00 WIB (sebelumnya 00.00): laporan harian berisi gain 06.00 sampai 06.00 yang baru berakhir, mingguan mulai Senin 06.00, bulanan mulai tanggal 1 pukul 06.00. Kolom Hari ini, Minggu ini, dan Bulan ini di seluruh aplikasi ikut memakai batas ini.","Laporan harian, mingguan, dan bulanan otomatis kini dicek tiap menit selama aplikasi terbuka, jadi terkirim tepat setelah reset tanpa perlu memuat ulang.","Baru: teks kustom untuk webhook laporan harian dan webhook rank live (Setting > Umum), dengan kode seperti {tanggal}, {total}, {top}, {waktu}, dan {gain_hari}."]},{"v":81,"d":"17 Des 2026","t":["Perbaikan laporan harian, mingguan, dan bulanan: riwayat XP kini menyimpan satu titik per jam (dan satu per hari untuk data lebih dari 3 hari). Sebelumnya titik terakhir terus tergeser, sehingga setelah pergantian hari laporan Kemarin bisa berisi gain hari sebelumnya (kemarin lusa) atau kosong. Perbaikan berlaku untuk data yang direkam mulai sekarang."]},{"v":80,"d":"15 Des 2026","t":["Admin kini bisa menambah foto untuk tiap pemain (tab Admin > Foto pemain), lengkap dengan pemotong gambar. Foto tampil di detail pemain, kartu profil (PNG), dan Compare. Salin avatars.json ke repositori agar pengunjung ikut melihatnya."]},{"v":79,"d":"15 Des 2026","t":["Kalkulator dirapikan: kartu utama (pemain, skill, XP, target) dengan bar progres bercahaya dan dua kartu hasil besar (Level saat ini dan XP ke target). Opsi lanjutan, Boost XP, dan Relic of Wisdom kini lipat (tap untuk membuka)."]},{"v":78,"d":"15 Des 2026","t":["Perbaikan Compare: pilihan Pemain B tidak terisi karena bentrok ID dengan kotak centang Uraikan ke bahan dasar di Kalkulator. ID dipisah sehingga Pemain B kini terisi dan bisa dipilih."]},{"v":77,"d":"15 Des 2026","t":["Pilih pemain di Compare dirombak: tiga slot berwarna (A, B, C opsional), kolom cari nama, dan daftar pemain berbentuk chip yang cukup diketuk. Tombol Bandingkan baru aktif saat minimal 2 pemain dipilih."]},{"v":76,"d":"15 Des 2026","t":["Tampilan Compare diperbarui: kartu pemain dengan avatar, mahkota untuk XP overall tertinggi, bar unggul, banner ringkasan, dan Duel per skill (bar adu untuk 2 pemain, bar sejajar untuk 3 pemain)."]},{"v":75,"d":"15 Des 2026","t":["Setting dipindah ke paling bawah menu, di bawah Changelog."]},{"v":74,"d":"15 Des 2026","t":["Pengaturan diganti nama menjadi Setting (\u2699\uFE0F) dan masuk ke menu, tepat di bawah Share, hanya tampil saat masuk sebagai admin."]},{"v":73,"d":"15 Des 2026","t":["Saat masuk sebagai admin, di bawah deskripsi header tampil \uD83C\uDF1F Admin | Nama Admin. Nama diambil dari kolom Nama tampilan di tab Admin."]},{"v":72,"d":"15 Des 2026","t":["Urutan menu: Notification, Rangking, Compare, Calculator, Share, Changelog."]},{"v":71,"d":"15 Des 2026","t":["Urutan menu diubah: Notification, Rangking, Compare, Share, Calculator, Changelog. Ikon Changelog diganti \uD83D\uDCDC."]},{"v":70,"d":"15 Des 2026","t":["Menu kecil kini berisi enam fitur: Calculator, Rangking, Share, Compare, Notification (\uD83D\uDD14, dulu tombol Notif), dan Changelog (\uD83D\uDCDC). Titik oranye muncul di tombol garis tiga saat ada notifikasi baru."]},{"v":69,"d":"15 Des 2026","t":["Empat fitur (Calculator, Rangking, Share, Compare) dipindah ke menu kecil di bawah tombol garis tiga (pojok kanan atas), terbuka ke bawah dan ke kiri."]},{"v":68,"d":"15 Des 2026","t":["Nama tab diubah: Calculator \uD83D\uDCDF, Rangking \uD83C\uDF96\uFE0F, Share \u2197, dan Compare \u2694\uFE0F."]},{"v":68,"d":"15 Des 2026","t":["Pengiriman otomatis webhook Discord (laporan live dan laporan harian, mingguan, bulanan) kini tetap berjalan tanpa login admin selama webhook sudah diatur di perangkat itu. Mengubah pengaturan, Kirim sekarang, tes, dan Hapus pesan live tetap khusus admin."]},{"v":67,"d":"15 Des 2026","t":["Foto profil kini bisa disesuaikan sebelum disimpan: geser untuk mengatur posisi, zoom dengan penggeser, roda mouse, atau cubit, dan putar 90 derajat. Tombol Sesuaikan membuka lagi foto yang sudah tersimpan."]},{"v":66,"d":"15 Des 2026","t":["Tombol Pengaturan di header dihapus dan dipindah ke tab Admin (tombol Pengaturan di panel admin). Tombol Compare baru di header agar semua pengunjung tetap bisa membandingkan pemain tanpa membuka Pengaturan."]},{"v":65,"d":"15 Des 2026","t":["Tab login admin dipindah ke pojok kanan atas dengan foto profil yang bisa diganti dari galeri perangkat. Tab Cari dipindah ke kiri tombol login dengan ikon kaca pembesar."]},{"v":64,"d":"15 Des 2026","t":["Login admin: tab Admin dengan password (disimpan sebagai hash di admin.json). Tanpa login, aplikasi hanya menampilkan data: Pengaturan, import, preset, template, dan webhook terkunci, dan pengunjung membaca daftar nick dari players.txt."]},{"v":63,"d":"13 Des 2026","t":["Tautan baru membuka halaman baca-saja khusus tanpa tombol Keluar."]},{"v":62,"d":"13 Des 2026","t":["Laporan live Discord kini menampilkan tambahan XP hari ini di samping Total XP, contoh 110 (+10), serta gain hari ini, minggu ini, dan bulan ini di bawahnya."]},{"v":61,"d":"13 Des 2026","t":["Opsi baru di Pengaturan: Jaga layar tetap menyala (Wake Lock) agar layar tidak mati selama aplikasi terbuka. Kunci diminta ulang otomatis saat aplikasi terlihat lagi."]},{"v":60,"d":"13 Des 2026","t":["Perbaikan teks ganda pada catatan pengaturan laporan live Discord."]},{"v":59,"d":"13 Des 2026","t":["Judul laporan live Discord diubah menjadi Skill Rank (Live)."]},{"v":58,"d":"13 Des 2026","t":["Laporan live Discord kini selalu satu pesan: satu embed berisi semua skill dengan kolom Lv, Rank, dan XP lengkap (bukan K/M/B), lalu jumlah anggota, total XP, dan total level di bawah. Jika anggota banyak, baris per skill dikurangi otomatis agar tetap muat."]},{"v":57,"d":"13 Des 2026","t":["Format laporan live Discord dikembalikan seperti sebelumnya: satu embed per skill (Overall, Melee, Magic, dst.) dengan kolom Lv, Rank, dan XP lengkap, dibagi otomatis ke beberapa pesan bila perlu, dan ditutup Ringkasan guild."]},{"v":56,"d":"13 Des 2026","t":["Laporan live Discord kini satu pesan: satu embed berisi semua skill (urut Overall, Melee, Magic, dst.) dengan format lebih ringkas (XP dalam K/M/B), ditutup ringkasan jumlah anggota dan total XP. Jika anggota banyak, baris per skill dikurangi otomatis agar tetap muat satu pesan."]},{"v":55,"d":"13 Des 2026","t":["Urutan skill di laporan live Discord: Overall, Melee, Magic, Mining, Smithing, Woodcutting, Crafting, Fishing, Cooking, Tailoring, Alchemy."]},{"v":54,"d":"13 Des 2026","t":["Urutan skill di laporan live Discord: Overall, Mining, Smithing, Woodcutting, Crafting, Fishing, Cooking, Tailoring, Alchemy, lalu Melee dan Magic."]},{"v":53,"d":"13 Des 2026","t":["Webhook Discord laporan live: kirim peringkat overall dan 10 skill (urut sesuai rank pemain di daftar) secara otomatis, ditutup dengan jumlah anggota dan total XP. Pesan lama dihapus dan diganti setiap pembaruan, atau diedit di tempat.","Pengaturan interval 1 sampai 60 menit, tombol Kirim sekarang, dan tombol Hapus pesan live."]},{"v":52,"d":"13 Des 2026","t":["Kode aplikasi dirapikan per kategori fitur (konfigurasi, utilitas, data game, pemuatan, tab, pengaturan, statement, detail pemain, compare, kalkulator, peringkat, bagikan, cari, notifikasi, ringkasan, webhook, changelog, inisialisasi). Tidak ada perubahan perilaku."]},{"v":51,"d":"13 Des 2026","t":["Fitur pencapaian dihapus: tab Pencapaian, pencapaian kustom, kartu pencapaian, dan ringkasannya di detail pemain. Data pencapaian yang tersimpan di perangkat ikut dibersihkan."]},{"v":50,"d":"12 Des 2026","t":["Tab kalkulator, peringkat, bagikan, cari, dan pencapaian dipindah ke header, tepat di samping tombol Pengaturan dan Notif. Deretan tab di bawahnya kini khusus untuk 11 skill."]},{"v":49,"d":"12 Des 2026","t":["Pencapaian kustom: buat pencapaian sendiri dari level, XP, rank, level terendah, atau gain 7 hari. Berlaku per pemain atau untuk guild (semua anggota atau salah satu anggota), dengan tingkat Perunggu sampai Berlian.","Pencapaian kustom ikut tersimpan di backup dan muncul di kartu pencapaian."]},{"v":48,"d":"12 Des 2026","t":["Bagikan kartu pencapaian: gambar kartu per pemain yang bisa dibagikan ke media sosial lewat menu bagikan HP, disimpan sebagai PNG, atau disalin sebagai teks keterangan."]},{"v":47,"d":"12 Des 2026","t":["Pencapaian (achievement): tab baru dengan 32 pencapaian berjenjang Perunggu sampai Berlian untuk level, peringkat, XP, dan aktivitas.","Notifikasi saat pemain meraih pencapaian baru, papan jumlah pencapaian guild, dan ringkasan pencapaian di detail pemain."]},{"v":46,"d":"12 Des 2026","t":["Pemain tidak aktif: tabel di tab Peringkat dengan batas 3, 7, 14, atau 30 hari tanpa gain XP, lengkap dengan waktu terakhir aktif.","Tab Cari: cari pemain mana pun di highscore (maks. 5 nick), per skill atau semua skill, dengan rank, level, XP, dan pemain di atasnya. Bisa langsung ditambahkan ke daftar."]},{"v": 45, "d": "12 Des 2026", "t": ["Riwayat perubahan: halaman \"Apa yang baru\" tampil sekali setelah aplikasi diperbarui, dan bisa dibuka lagi dari Pengaturan."]}, {"v": 44, "d": "12 Des 2026", "t": ["Fitur kamus item dan monster dihapus.", "Angka ringkas memakai satuan Inggris: K (thousand), M (million), B (billion)."]}, {"v": 43, "d": "12 Des 2026", "t": ["Template gambar kustom di tab Bagikan: judul, tema warna, ukuran huruf, kolom, footer, baris total, dan tanggal.", "Tema, judul, dan footer juga dipakai oleh kartu profil."]}, {"v": 42, "d": "12 Des 2026", "t": ["Webhook Discord: kirim laporan gain harian, mingguan, dan bulanan, otomatis atau manual.", "Tombol Kirim ke Discord di jendela ringkasan."]}, {"v": 41, "d": "12 Des 2026", "t": ["Detail pemain: Skill terlemah, Jarak ke Level 120, dan Jarak ke peringkat atas.", "Kartu profil (PNG) yang bisa disimpan atau dibagikan.", "Mode tampilan baca-saja lewat tautan, tanpa mengubah daftar nick penerima."]}, {"v": 40, "d": "12 Des 2026", "t": ["Brewer's Cape juga berlaku di kalkulator melee dan magic.", "Perkiraan bahan alchemy yang didapat dari monster."]}, {"v": 39, "d": "12 Des 2026", "t": ["Brewer's Cape di kalkulator alchemy: perkiraan tanaman dan bahan yang perlu didapat."]}, {"v": 38, "d": "12 Des 2026", "t": ["Tambahan 13 monster dan boss di kalkulator melee dan magic."]}, {"v": 37, "d": "12 Des 2026", "t": ["Skill dengan gain terbanyak tampil di ringkasan harian, mingguan, dan bulanan, lengkap dengan pemain teratas per skill."]}, {"v": 36, "d": "12 Des 2026", "t": ["Ringkasan mingguan dan bulanan seperti ringkasan harian, dengan tombol pindah antar periode.", "Gambar statement lebih ringkas: lebar kolom menyesuaikan dan angka besar diringkas otomatis agar tidak bertabrakan."]}, {"v": 35, "d": "", "t": ["Versi ini dan sebelumnya: tab skill, kalkulator XP dan bahan, boost dan relic, papan peringkat gain, notifikasi naik level, detail pemain, compare, export dan import, backup, serta ringkasan harian."]}];
 
 const APPV=CL[0].v;
 
-function showChangelog(onlyNew){const seen=+localStorage.seenv||0,list=onlyNew?CL.filter(function(e){return e.v>seen}):CL;
+function showChangelog(onlyNew){if(VIEW||!canEdit())return;const seen=+localStorage.seenv||0,list=onlyNew?CL.filter(function(e){return e.v>seen}):CL;
  try{localStorage.seenv=APPV}catch(e){}
  openK=null;PD=null;CMPK=null;CM=null;$("md").classList.add("on");
  $("mc").innerHTML='<div class="mh"><b>'+(onlyNew?"Apa yang baru":"Riwayat perubahan")+'</b><button class="a noprint" onclick="closeP()">Tutup</button></div><div class="s">Versi aplikasi: v'+APPV+'</div>'
  +list.map(function(e,i){return '<div class="sty"><span class="tag">v'+e.v+'</span>'+(e.d?' <span class="s">'+e.d+'</span>':'')+'<ul style="margin:8px 0 0;padding-left:18px">'+e.t.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}).join("")}
 
-function changelogDue(){if(VIEW)return false;const s=localStorage.seenv;if(s===undefined){try{localStorage.seenv=APPV}catch(e){}return false}return +s<APPV}
+function changelogDue(){if(VIEW||!canEdit())return false;const s=localStorage.seenv;if(s===undefined){try{localStorage.seenv=APPV}catch(e){}return false}return +s<APPV}
 
 /* ============================================================
    19. INISIALISASI APLIKASI
