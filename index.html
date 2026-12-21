@@ -2060,7 +2060,7 @@ function statSchedule(){clearInterval(statTimer);statTimer=null;const c=statCfg(
  statTimer=setInterval(function(){statSend(false)},Math.max(5,+c.i||30)*60000)}
 function statBuild(){const ns=names(),now=new Date(),R0=periodRange("0");
  const cap=function(x){return x.charAt(0).toUpperCase()+x.slice(1)};
- const sc=function(n){if(n==null||!isFinite(n))return"";const u=n>=1e9?[1e9,"b"]:n>=1e6?[1e6,"m"]:n>=1e3?[1e3,"k"]:[1,""];const v=n/u[0];return (v>=100?Math.round(v):v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.0+$/,"").replace(/(\.\d)0$/,"$1")+u[1]};
+ const sc=function(n){if(n==null||!isFinite(n))return"";const u=n>=1e9?[1e9,"b"]:n>=1e6?[1e6,"m"]:n>=1e3?[1e3,"k"]:[1,""];const v=n/u[0];return String(v>=100?Math.round(v):v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.0+$/,"").replace(/(\.\d)0$/,"$1")+u[1]};
  const ov=data.overall||{};
  const gainOf=function(n){const q=pair("overall",n.toLowerCase(),R0);return q?Math.max(0,q.e-q.s):null};
  const players=ns.map(function(n){return{n:n,r:ov[n.toLowerCase()]||null,g:gainOf(n)}});
@@ -2090,7 +2090,7 @@ async function statSend(manual){if(manual&&!canEdit())return false;const c=statC
   }
   if(!edited){for(const id of old){try{await dReq("DELETE",c.u+"/messages/"+id)}catch(e){}await sleep(250)}
    try{localStorage.statsids="[]"}catch(e){}
-   for(const m of msgs){const r=await dReq("POST",c.u+"?wait=true",m);if(!r||!r.ok)throw new Error("kirim gagal ("+(r?r.status:"jaringan")+")");const j=await r.json();ids.push(j.id);await sleep(400)}}
+   for(const m of msgs){const r=await dReq("POST",c.u+"?wait=true",m);if(!r||!r.ok){let t="";try{t=await r.text()}catch(e){}throw new Error("kirim gagal ("+(r?r.status:"jaringan")+") "+t.slice(0,180))}const j=await r.json();ids.push(j.id);await sleep(400)}}
   try{localStorage.statsids=JSON.stringify(ids)}catch(e){}
   const tm=new Date().toLocaleTimeString("id-ID");statStatus("terakhir "+tm);$("stmsg").textContent="Terkirim "+tm+" ("+msgs.length+" pesan, "+msgs.reduce(function(a,m){return a+m.embeds.length},0)+" embed).";
   if(manual)note("Statistik per pemain terkirim ke Discord.");
