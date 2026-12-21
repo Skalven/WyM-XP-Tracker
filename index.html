@@ -363,9 +363,9 @@ details.col[open]>summary:after{content:"\25B4"}
 <button class="a" onclick="renGo()" style="margin-top:6px">Transfer dan ganti nama</button>
 <div id="renlist"></div>
 <div class="admrow"><button class="a" onclick="alsCopy()">Salin aliases.json</button><button class="a" onclick="alsDl()">Unduh aliases.json</button></div>
-<div class="s" id="renmsg">Agar pengunjung juga memindahkan riwayat mereka, tempel aliases.json ke root repositori dan commit.</div></div></div>
+<div class="s" id="renmsg">Agar pengunjung juga memindahkan riwayat mereka, tempel aliases.json ke root repositori dan commit.</div></div><div class="col" style="margin-top:12px"><div class="top"><span>Riwayat bersama (history.json)</span></div><div class="s">Pengunjung otomatis membaca history.json saat halaman dibuka, jadi riwayat XP dan gain tetap tampil di perangkat baru atau setelah cache dibersihkan. Unduh file ini lalu letakkan di root repositori. Dengan sinkron GitHub di bawah, file diperbarui otomatis tanpa salin-tempel.</div><div class="admrow"><button class="a" onclick="histDl()">Unduh history.json</button><button class="a" onclick="histCopy()">Salin history.json</button><button class="a" onclick="histSyncNow(true)">Sinkron sekarang</button></div><div class="s" id="histmsg"></div><div class="tchk" style="margin-top:8px"><input type="checkbox" id="hson" onchange="histSyncSave()"><label for="hson">Perbarui history.json otomatis ke GitHub</label></div><div class="row" style="gap:6px;margin-top:6px"><input id="hso" placeholder="Owner GitHub" autocomplete="off" spellcheck="false" style="flex:1;min-width:0"><input id="hsr" placeholder="Nama repo" autocomplete="off" spellcheck="false" style="flex:1;min-width:0"></div><div class="row" style="gap:6px;margin-top:6px"><input id="hsb" placeholder="Branch (main)" autocomplete="off" spellcheck="false" style="flex:1;min-width:0"><input id="hsp" placeholder="history.json" autocomplete="off" spellcheck="false" style="flex:1;min-width:0"></div><input id="hst" type="password" placeholder="Fine-grained token (Contents: Read and write)" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;margin-top:6px"><div class="admrow"><button class="a" onclick="histSyncSave()">Simpan pengaturan sinkron</button></div><div class="s">Token hanya disimpan di perangkat ini dan tidak ikut backup. Buat token fine-grained dengan izin Contents: Read and write khusus repo ini. Sinkron berjalan otomatis sekitar 1,5 menit setelah ada data baru, dan selalu menggabungkan isi history.json yang sudah ada agar riwayat pengunjung lain tidak hilang.</div></div></div>
 <div class="pane" id="p1">
-<div class="col"><div class="top"><span>Refresh otomatis</span><em id="ivv">60 dtk</em></div><input type="range" id="iv" min="10" max="300" step="5" value="60" oninput="$('ivv').textContent=this.value+' dtk'"><div class="s">Interval antar pembaruan data. Makin kecil makin sering.</div></div>
+<div class="col"><div class="top"><span>Refresh otomatis</span><em id="ivv">60 dtk</em></div><input type="range" id="iv" min="10" max="300" step="5" value="60" oninput="$('ivv').textContent=this.value+' dtk'"><div class="s">Interval antar pembaruan data. Makin kecil makin sering.</div><div class="tchk" style="margin-top:8px"><input type="checkbox" id="vrf" checked onchange="visitorRefreshSet()"><label for="vrf">Perbarui data saat pengunjung datang atau kembali ke tab</label></div><div class="s">Data dimuat ulang otomatis ketika halaman dibuka, tab kembali aktif, atau data sudah lebih dari 1 menit. Pemilik tidak perlu memperbarui manual.</div></div>
 <div class="row"><div class="t"><b>Lone Wolf</b><span>Gunakan papan highscore mode Lone Wolf.</span></div><input type="checkbox" class="sw" id="lw"></div>
 <div class="row"><div class="t"><b>Mesin loader</b><span id="eng">-</span></div><span class="badge" id="engb">20x</span></div>
 <div class="row"><div class="t"><b>Jaga layar tetap menyala</b><span>Mencegah layar mati selama aplikasi terbuka, agar auto refresh dan laporan live terus berjalan. Hanya bekerja saat aplikasi terlihat di layar, dan lebih boros baterai. <em id="wls">nonaktif</em></span></div><input type="checkbox" class="sw" id="wl" onchange="wlToggle()"></div>
@@ -393,6 +393,7 @@ details.col[open]>summary:after{content:"\25B4"}
 <div class="s">Nama file huruf kecil: melee.png, magic.png, mining.png, smithing.png, woodcutting.png, crafting.png, fishing.png, cooking.png, tailoring.png, alchemy.png. Skill tanpa gambar memakai emoji, dan Overall selalu memakai 🌟. Repositori harus publik agar Discord bisa memuat gambar. Karena batas Discord (10 embed per pesan), laporan menjadi 2 pesan.</div>
 <div class="btn-grid"><button class="a" onclick="liveSend(true)">Kirim sekarang</button><button class="a danger" onclick="liveClear()">Hapus pesan live</button></div>
 <div class="s" id="lvmsg">Hanya berjalan saat aplikasi terbuka, tanpa perlu login admin. Setiap pembaruan memuat ulang semua skill. Laporan selalu satu pesan. Jika anggota banyak, jumlah baris per skill dikurangi otomatis (batas Discord 6.000 karakter per pesan).</div></div>
+<div class="col"><div class="top"><span>Webhook Discord: statistik per pemain</span><em id="pss">nonaktif</em></div><div class="s">Khusus admin. Mengirim satu embed untuk setiap pemain di daftar, diurutkan berdasarkan rank Overall. Setiap pemain menampilkan gain hari ini, Overall (level, rank, XP), dan Overall Skilling (total level dan XP dari 8 skill non-combat), lengkap dengan ikon skill dari repositori bila tersedia. Pesan lama dihapus lebih dulu agar tidak menumpuk.</div><input id="psu" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/... (saluran statistik admin)" style="width:100%" onchange="psSave()"><div class="tchk"><input type="checkbox" id="pson" onchange="psSave()"><label for="pson">Aktifkan pembaruan statistik otomatis</label></div><div class="cg"><div><label for="psi">Perbarui setiap</label><select id="psi" onchange="psSave()"><option value="5">5 menit</option><option value="10">10 menit</option><option value="15">15 menit</option><option value="30">30 menit</option><option value="60">60 menit</option><option value="180">3 jam</option><option value="360">6 jam</option></select></div></div><div class="btn-grid"><button class="a" onclick="psSend(true)">Kirim sekarang</button><button class="a danger" onclick="psClear()">Hapus pesan statistik</button></div><div class="s" id="psmsg">Hanya admin yang bisa mengatur dan mengirim. URL webhook disimpan di perangkat ini dan tidak ikut backup. Setiap pengiriman memuat ulang seluruh skill agar angka terbaru.</div></div>
 <div class="row"><div class="t"><b>Mode tampilan (baca-saja)</b><span id="vmsg">Buat tautan agar anggota guild bisa melihat daftar nick Anda tanpa mengubah daftar mereka.</span></div><button class="a" onclick="viewLink()">Salin tautan</button></div>
 <div class="row"><div class="t"><b>Riwayat perubahan</b><span id="clv">Lihat daftar pembaruan aplikasi.</span></div><button class="a" onclick="closeSet();showChangelog(false)">Lihat</button></div>
 <div class="row"><div class="t"><b>Riwayat statement</b><span>Hapus semua catatan XP yang tersimpan di perangkat.</span></div><button class="a danger" onclick="if(confirm('Hapus semua riwayat statement?')){localStorage.removeItem('hist');render()}">Reset</button></div></div>
@@ -590,7 +591,8 @@ function record(skill,res){const h=H(),now=Date.now(),hb=function(x){return Math
   const cut=now-3*864e5,old=[],rec=[];a.forEach(function(x){(x[0]<cut?old:rec).push(x)});
   const byDay=new Map();old.forEach(function(x){byDay.set(db(x[0]),x)});
   a=Array.from(byDay.values()).concat(rec).filter(function(x){return now-x[0]<KEEP});h[key]=a}
- try{localStorage.hist=JSON.stringify(h)}catch(e){}}
+ try{localStorage.hist=JSON.stringify(h)}catch(e){}
+ if(typeof histSyncLater==="function")histSyncLater()}
 
 async function loadSkills(list){const tot=list.length;if(!tot)return;
  if(ld.tot==0||ld.done>=ld.tot){ld.tot=0;ld.done=0;POOL.reset()}
@@ -1038,13 +1040,13 @@ function cmpPick(){try{const ids=cmpIds(),ns=names(),vals=ids.map(i=>$(i).value)
  $("pgrid").innerHTML=list.length?list.map(n=>{const k=n.toLowerCase(),at=vals.indexOf(k);return `<button type="button" class="pc2${at>=0?" sel":""}" ${at>=0?`style="--pc:${PC[at]}"`:""} data-k="${esc(k)}" onclick="cmpTap(this.dataset.k)"><i>${at>=0?"ABC"[at]:esc(n.charAt(0).toUpperCase())}</i>${esc(n)}</button>`}).join(""):'<div class="pgn">Tidak ada pemain yang cocok.</div>';
  const c=vals.filter(Boolean).length;$("cgo").disabled=c<2;$("cgo").innerHTML="&#9876;&#65039; Bandingkan"+(c>=2?" ("+c+" pemain)":"")}catch(e){}}
 
-function loadCfg(){const c=VIEW?{names:VIEW.n,lw:VIEW.l,iv:60}:(!canEdit()&&AUTH.pub)?{names:AUTH.pub.names,lw:AUTH.pub.lw,iv:60}:JSON.parse(localStorage.cfg||"{}");$("names").value=(c.names||DEF).join("\n");$("iv").value=c.iv||60;$("ivv").textContent=$("iv").value+" dtk";$("lw").checked=!!c.lw;cnt();cmpOpts();
+function loadCfg(){const c=VIEW?{names:VIEW.n,lw:VIEW.l,iv:60}:(!canEdit()&&AUTH.pub)?{names:AUTH.pub.names,lw:AUTH.pub.lw,iv:60}:JSON.parse(localStorage.cfg||"{}");$("names").value=(c.names||DEF).join("\n");$("iv").value=c.iv||60;$("ivv").textContent=$("iv").value+" dtk";$("lw").checked=!!c.lw;if($("vrf"))$("vrf").checked=c.vr!==false;cnt();cmpOpts();
  $("eng").textContent=POOL.ws.length?`${POOL.ws.length} loader paralel (Web Worker), satu permintaan aktif per loader. Permintaan gagal diulang otomatis.`:"Web Worker tidak tersedia, memakai 1 loader cadangan.";$("engb").textContent=POOL.count+"x";
  if(!POOL.ws.length)$("cells").style.display="none"}
 
-function saveCfg(){if(VIEW||!canEdit())return;localStorage.cfg=JSON.stringify({names:names(),iv:+$("iv").value,lw:$("lw").checked});data={};cmpOpts();start();render();refresh()}
+function saveCfg(){if(VIEW||!canEdit())return;localStorage.cfg=JSON.stringify({names:names(),iv:+$("iv").value,lw:$("lw").checked,vr:$("vrf")?$("vrf").checked:true});data={};cmpOpts();start();render();refresh()}
 
-function initPrefs(){alsInit();pavLoadRemote();liveLoad();wlInit();try{localStorage.removeItem("ach");localStorage.removeItem("cach")}catch(e){}$("clv").textContent="Versi v"+APPV+". Lihat daftar pembaruan aplikasi.";tplLoad();whLoad();presetRefresh();$("nt").checked=ntOn();["d","w","m","y"].forEach(function(k){$(k+"son").checked=localStorage[k+"off"]!=="1"});badge()}
+function initPrefs(){alsInit();pavLoadRemote();liveLoad();psLoad();psSchedule();wlInit();histSyncLoad();try{localStorage.removeItem("ach");localStorage.removeItem("cach")}catch(e){}$("clv").textContent="Versi v"+APPV+". Lihat daftar pembaruan aplikasi.";tplLoad();whLoad();presetRefresh();$("nt").checked=ntOn();["d","w","m","y"].forEach(function(k){$(k+"son").checked=localStorage[k+"off"]!=="1"});badge()}
 
 /* --- Jaga layar tetap menyala (Screen Wake Lock) --- */
 let wlSent=null;
@@ -2086,10 +2088,129 @@ const VIEW=(function(){try{const m=location.hash.match(/v=([^&]+)/);if(!m)return
 
 if(VIEW)document.body.classList.add("viewmode");
 
-(async function boot(){
-await authInit();
 
-loadCfg();
+
+/* ============================================================
+   WEBHOOK STATISTIK PER PEMAIN (KHUSUS ADMIN)
+   ============================================================ */
+const PS_SKILLS=["mining","smithing","woodcutting","crafting","fishing","cooking","tailoring","alchemy"];
+let psBusy=false,psTimer=null;
+function psCfg(){try{const c=JSON.parse(localStorage.pstat||"{}");return{u:c.u||"",on:!!c.on,i:+c.i||15}}catch(e){return{u:"",on:false,i:15}}}
+function psIds(){try{const a=JSON.parse(localStorage.psids||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function psLoad(){const c=psCfg();$("psu").value=c.u;if($("pson"))$("pson").checked=c.on;if($("psi"))$("psi").value=String(c.i);psStatus()}
+function psStatus(t){const c=psCfg(),e=$("pss");if(e)e.textContent=t||(!c.u?"belum diatur":(c.on&&WHRE.test(c.u)?"aktif tiap "+c.i+" mnt":"siap"))}
+function psSave(){if(!canEdit()){note("Hanya admin yang bisa mengubah webhook statistik.");return}const u=$("psu").value.trim();
+ if(u&&!WHRE.test(u)){$("psmsg").textContent="URL tidak valid. Formatnya https://discord.com/api/webhooks/ID/TOKEN.";psStatus("URL tidak valid");return}
+ try{localStorage.pstat=JSON.stringify({u:u,on:$("pson").checked,i:+$("psi").value||15})}catch(e){}
+ $("psmsg").textContent="Pengaturan webhook statistik disimpan.";psStatus();psSchedule()}
+function psSchedule(){clearInterval(psTimer);psTimer=null;const c=psCfg();if(VIEW||!canEdit()||!c.on||!WHRE.test(c.u))return;
+ psTimer=setInterval(function(){psSend(false)},Math.max(5,c.i)*60000)}
+function psGain(k,R){const q=pair("overall",k,R);return q?Math.max(0,q.e-q.s):null}
+function psGainSk(k,R){let g=0,any=false;PS_SKILLS.forEach(function(s){const q=pair(s,k,R);if(q){any=true;g+=Math.max(0,q.e-q.s)}});return any?g:null}
+function psTotals(k){let xp=0,lv=0,found=0;PS_SKILLS.forEach(function(s){const r=(data[s]||{})[k];if(r){found++;xp+=r.xp;lv+=level(r.xp)}});return{xp:xp,lv:lv,found:found}}
+function psBuild(icons){const ns=names(),now=new Date(),R=periodRange("0"),cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1)};
+ const rows=ns.map(function(n,k){const key=n.toLowerCase(),r=(data.overall||{})[key]||null;return{n:n,key:key,r:r,rank:r?r.rank:1e12,ord:k}});
+ rows.sort(function(a,b){return a.rank-b.rank||a.ord-b.ord});
+ const emo={overall:"\uD83C\uDF1F",skilling:"\u26CF\uFE0F"};
+ const embeds=rows.map(function(p,i){
+  const g=psGain(p.key,R),gs=psGainSk(p.key,R),t=psTotals(p.key),ol=p.r?lvNum("overall",p.key,p.r.xp):null;
+  const fields=[
+   {name:"Gain hari ini \u00b7 Overall",value:g==null?"-":"+"+fmt(g),inline:true},
+   {name:"Gain hari ini \u00b7 Skilling",value:gs==null?"-":"+"+fmt(gs),inline:true},
+   {name:"\u200b",value:"\u200b",inline:true},
+   {name:emo.overall+" Overall",value:p.r?("**Lv "+ol+"** \u00b7 Rank **#"+fmt(p.r.rank)+"**\nXP **"+fmt(p.r.xp)+"**"):"Belum ditemukan di highscore Overall.",inline:false},
+   {name:emo.skilling+" Overall Skilling",value:t.found?("**Total Lv "+fmt(t.lv)+"** dari 8 skill \u00b7 XP **"+fmt(t.xp)+"**"):"Belum ada data skill skilling.",inline:false}
+  ];
+  const e={color:0xfbbf24,title:(i+1)+". "+p.n,fields:fields};
+  const ic=icons&&(icons.mining||icons.smithing||icons.woodcutting);
+  if(ic)e.thumbnail={url:ic};
+  return e;
+ });
+ const msgs=[];for(let i=0;i<embeds.length;i+=10){const c=embeds.slice(i,i+10);
+  msgs.push({username:"CoA XP Tracker",content:"**Statistik Pemain"+(embeds.length>10?" ("+(i+1)+"-"+(i+c.length)+" dari "+embeds.length+")":"")+"**",embeds:c})}
+ return msgs}
+async function psSend(manual){if(manual&&!canEdit())return false;const c=psCfg();
+ if(!WHRE.test(c.u)){if(manual)note("Isi URL webhook statistik per pemain yang valid dulu.");return false}
+ if(psBusy){if(manual)note("Statistik per pemain sedang diproses.");return false}
+ psBusy=true;psStatus("memuat data...");
+ try{
+  for(let t=0;busy&&t<60;t++)await sleep(500);
+  busy=true;try{await loadSkills(SK);data.t=new Date();render()}finally{busy=false}
+  const msgs=psBuild(await liveIcons()),old=psIds(),ids=[];
+  for(const id of old){await dReq("DELETE",c.u+"/messages/"+id);await sleep(300)}
+  try{localStorage.psids="[]"}catch(e){}
+  for(const m of msgs){const r=await dReq("POST",c.u+"?wait=true",m);if(!r||!r.ok)throw new Error("kirim gagal ("+(r?r.status:"jaringan")+")");const j=await r.json();ids.push(j.id);await sleep(450)}
+  try{localStorage.psids=JSON.stringify(ids)}catch(e){}
+  const tm=new Date().toLocaleTimeString("id-ID");psStatus("terakhir "+tm);
+  $("psmsg").textContent="Terkirim "+tm+" \u00b7 "+names().length+" pemain dalam "+msgs.length+" pesan.";
+  if(manual)note("Statistik per pemain terkirim ke Discord.");
+ }catch(e){psStatus("gagal");$("psmsg").textContent="Gagal: "+e.message;if(manual)note("Statistik per pemain gagal: "+e.message)}
+ psBusy=false;return true}
+async function psClear(){if(!canEdit())return;const c=psCfg();if(!WHRE.test(c.u)){note("Isi URL webhook statistik yang valid dulu.");return}
+ const old=psIds();if(!old.length){note("Tidak ada pesan statistik yang tercatat.");return}
+ if(!confirm("Hapus "+old.length+" pesan statistik dari Discord?"))return;
+ for(const id of old){try{await dReq("DELETE",c.u+"/messages/"+id)}catch(e){}await sleep(300)}
+ try{localStorage.psids="[]"}catch(e){}note("Pesan statistik dihapus.");$("psmsg").textContent="Pesan statistik dihapus."}
+
+/* ============================================================
+   HISTORY.JSON: unduh, baca otomatis, dan sinkron GitHub
+   ============================================================ */
+function histJson(){return JSON.stringify(H(),null,1)}
+function histSetMsg(t){const e=$("histmsg");if(e)e.textContent=t}
+function histDl(){const h=H();if(!Object.keys(h).length){histSetMsg("Belum ada riwayat XP untuk diunduh.");return}dl("history.json","application/json",histJson());histSetMsg("history.json diunduh ("+Math.round(histJson().length/1024)+" KB). Letakkan di root repositori.")}
+function histCopy(){const h=H();if(!Object.keys(h).length){histSetMsg("Belum ada riwayat XP untuk disalin.");return}
+ const ok=function(){histSetMsg("history.json disalin ("+Math.round(histJson().length/1024)+" KB). Tempel ke file history.json di root repositori lalu commit.")};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(histJson()).then(ok,histDl);else histDl()}
+function histMergeRemote(j){if(!j||typeof j!=="object"||Array.isArray(j))return 0;const h=H();let add=0;
+ for(const k in j){if(!Array.isArray(j[k]))continue;const a=h[k]||[],ts=new Set(a.map(function(e){return e[0]}));
+  j[k].forEach(function(e){if(Array.isArray(e)&&e.length>=3&&isFinite(e[0])&&!ts.has(e[0])){a.push(e);ts.add(e[0]);add++}});
+  a.sort(function(x,y){return x[0]-y[0]});const cut=Date.now()-KEEP;h[k]=a.filter(function(x){return x[0]>=cut})}
+ if(add)try{localStorage.hist=JSON.stringify(h)}catch(e){}
+ return add}
+async function histLoadRemote(){try{const r=await fetch("history.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return 0;
+ const add=histMergeRemote(await r.json());if(add)histSetMsg(add+" catatan riwayat dimuat otomatis dari history.json.");return add}catch(e){return 0}}
+function histSyncCfg(){try{const c=JSON.parse(localStorage.hsync||"{}");return{o:c.o||"",r:c.r||"",b:c.b||"main",p:c.p||"history.json",t:c.t||"",on:!!c.on}}catch(e){return{o:"",r:"",b:"main",p:"history.json",t:"",on:false}}}
+function histSyncLoad(){const c=histSyncCfg();["hso","hsr","hsb","hsp","hst"].forEach(function(id,i){const e=$(id);if(e)e.value=[c.o,c.r,c.b,c.p,c.t][i]});if($("hson"))$("hson").checked=c.on}
+function histSyncSave(){if(!canEdit()){histSetMsg("Hanya admin yang bisa mengubah pengaturan sinkron.");return}
+ const c={o:$("hso").value.trim(),r:$("hsr").value.trim(),b:$("hsb").value.trim()||"main",p:$("hsp").value.trim()||"history.json",t:$("hst").value.trim(),on:$("hson").checked};
+ try{localStorage.hsync=JSON.stringify(c)}catch(e){}
+ histSetMsg(c.on?(c.o&&c.r&&c.t?"Sinkron otomatis aktif. Data baru dikirim ke history.json di GitHub setelah sekitar 1,5 menit.":"Lengkapi owner, repo, dan token agar sinkron otomatis berjalan."):"Sinkron otomatis dimatikan.");
+ if(c.on&&c.o&&c.r&&c.t)histSyncLater()}
+let histSyncBusy=false,histSyncTimer=null;
+function histSyncLater(){if(!histSyncCfg().on)return;clearTimeout(histSyncTimer);histSyncTimer=setTimeout(function(){histPush(false)},90000)}
+function histSyncNow(manual){clearTimeout(histSyncTimer);return histPush(!!manual)}
+function histB64(str){const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)}
+function histFromB64(b64){const bin=atob(String(b64||"").replace(/\s/g,""));return new TextDecoder().decode(Uint8Array.from(bin,function(ch){return ch.charCodeAt(0)}))}
+async function histPush(manual){const c=histSyncCfg();
+ if(!manual&&!c.on)return false;
+ if(manual&&(!c.o||!c.r||!c.t)){histSetMsg("Isi owner, nama repo, dan token GitHub dulu, lalu simpan.");return false}
+ if(!c.o||!c.r||!c.t)return false;
+ if(histSyncBusy){if(manual)histSetMsg("Sinkron sedang berjalan. Coba lagi sebentar.");return false}
+ histSyncBusy=true;if(manual)histSetMsg("Menyinkronkan history.json ke GitHub...");
+ const url="https://api.github.com/repos/"+encodeURIComponent(c.o)+"/"+encodeURIComponent(c.r)+"/contents/"+c.p.split("/").map(encodeURIComponent).join("/");
+ const hd={"Accept":"application/vnd.github+json","Authorization":"Bearer "+c.t,"X-GitHub-Api-Version":"2022-11-28"};
+ try{let sha=null;
+  const g=await fetch(url+"?ref="+encodeURIComponent(c.b),{headers:hd,cache:"no-store"});
+  if(g.ok){const gj=await g.json();sha=gj.sha;try{histMergeRemote(JSON.parse(histFromB64(gj.content)))}catch(e){}}
+  else if(g.status!==404)throw new Error("GitHub "+g.status+(g.status===401?" (token ditolak)":""));
+  const body={message:"Update history.json "+new Date().toISOString(),content:histB64(JSON.stringify(H())),branch:c.b};
+  if(sha)body.sha=sha;
+  const r=await fetch(url,{method:"PUT",headers:Object.assign({},hd,{"Content-Type":"application/json"}),body:JSON.stringify(body)});
+  if(!r.ok){const t=await r.text();throw new Error("GitHub "+r.status+" "+t.slice(0,140))}
+  histSetMsg("history.json diperbarui otomatis di GitHub pada "+new Date().toLocaleTimeString("id-ID")+".");
+  return true}
+ catch(e){histSetMsg("Gagal memperbarui history.json: "+e.message);return false}
+ finally{histSyncBusy=false}}
+
+let visitorTimer=null;
+function visitorRefreshOn(){const e=$("vrf");return !e||e.checked}
+function visitorRefreshSet(){const e=$("vrf");if(!e)return;try{const c=JSON.parse(localStorage.cfg||"{}");c.vr=e.checked;localStorage.cfg=JSON.stringify(c)}catch(x){}if(e.checked&&!busy)refresh()}
+function visitorRefreshInit(){const maybe=function(){if(!visitorRefreshOn()||document.visibilityState==="hidden"||busy)return;const t=data.t?new Date(data.t).getTime():0;if(Date.now()-t>60000)refresh()};
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")maybe()});
+ window.addEventListener("focus",maybe);window.addEventListener("pageshow",maybe);
+ clearInterval(visitorTimer);visitorTimer=setInterval(maybe,30000)}
+
+(async function boot(){ await authInit(); loadCfg(); await histLoadRemote();
 
 initPrefs();
 
@@ -2101,7 +2222,7 @@ render();
 
 refresh().then(function(){if(changelogDue())showChangelog(true);runSummaries();liveInit()});
 
-start();setInterval(function(){autoWebhook()},60000);cdTick();setInterval(cdTick,1000);
+start();visitorRefreshInit();setInterval(function(){autoWebhook()},60000);cdTick();setInterval(cdTick,1000);
 })();
 
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
