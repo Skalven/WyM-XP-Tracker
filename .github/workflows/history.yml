@@ -2,7 +2,7 @@ name: Perbarui history.json, laporan live, dan stat pemain
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
           LONE_WOLF: ${{ vars.LONE_WOLF }}
           TZ_OFFSET_H: ${{ vars.TZ_OFFSET_H }}
           RESET_HOUR: ${{ vars.RESET_HOUR }}
-          INTERVAL_MIN: "5"
+          INTERVAL_MIN: "30"
         run: node scripts/live-report.mjs
 
       - name: Simpan state pesan live
