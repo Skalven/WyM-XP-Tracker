@@ -6,7 +6,7 @@ name: Laporan Skill Rank (Live)
 on:
   schedule:
     # tiap 30 menit (menit 7 dan 37 agar tidak bertabrakan dengan jadwal lain)
-    - cron: "7,37 * * * *"
+    - cron: "5,10 * * * *"
   workflow_dispatch:
 
 permissions:
