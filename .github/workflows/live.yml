@@ -64,7 +64,7 @@ jobs:
           LONE_WOLF: ${{ vars.LONE_WOLF }}
           TZ_OFFSET_H: ${{ vars.TZ_OFFSET_H || 7 }}
           RESET_HOUR: ${{ vars.RESET_HOUR || 6 }}
-          INTERVAL_MIN: "30"
+          INTERVAL_MIN: "5"
         run: node scripts/live-report.mjs
 
       - name: Simpan penanda pesan laporan
