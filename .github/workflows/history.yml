@@ -1,1 +1,93 @@
+name: Perbarui history.json, laporan live, dan stat pemain
 
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coa-history
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Bangun riwayat (history.json)
+        env:
+          PLAYERS_FILE: players.txt
+          HISTORY_FILE: history.json
+          LONE_WOLF: ${{ vars.LONE_WOLF }}
+          KEEP_DAYS: ${{ vars.KEEP_DAYS }}
+        run: node scripts/history-build.mjs
+
+      - name: Simpan history.json
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          if [ -f history.json ]; then
+            git add history.json
+            git diff --cached --quiet || git commit -m "Perbarui history.json"
+            git pull --rebase --autostash || true
+            git push
+          fi
+
+      - name: Pasang Pillow (gambar tabel stat)
+        run: python3 -m pip install --quiet pillow
+
+      - name: Pulihkan state pesan live
+        uses: actions/cache/restore@v4
+        with:
+          path: state/live.json
+          key: live-state-${{ github.run_id }}
+          restore-keys: live-state-
+
+      - name: Kirim laporan Skill Rank (Live)
+        env:
+          DISCORD_LIVE_WEBHOOK_URL: ${{ secrets.DISCORD_LIVE_WEBHOOK_URL }}
+          LIVE_MODE: ${{ vars.LIVE_MODE }}
+          LONE_WOLF: ${{ vars.LONE_WOLF }}
+          TZ_OFFSET_H: ${{ vars.TZ_OFFSET_H }}
+          RESET_HOUR: ${{ vars.RESET_HOUR }}
+          INTERVAL_MIN: "30"
+        run: node scripts/live-report.mjs
+
+      - name: Simpan state pesan live
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state/live.json
+          key: live-state-${{ github.run_id }}
+
+      - name: Pulihkan state stat pemain
+        uses: actions/cache/restore@v4
+        with:
+          path: state/stats.json
+          key: stats-state-${{ github.run_id }}
+          restore-keys: stats-state-
+
+      - name: Kirim stat per pemain
+        env:
+          DISCORD_STATS_WEBHOOK_URL: ${{ secrets.DISCORD_STATS_WEBHOOK_URL }}
+          STATS_MODE: ${{ vars.STATS_MODE }}
+          STATS_VIEW: ${{ vars.STATS_VIEW }}
+          STATS_EMOJI: ${{ vars.STATS_EMOJI }}
+          LONE_WOLF: ${{ vars.LONE_WOLF }}
+          TZ_OFFSET_H: ${{ vars.TZ_OFFSET_H }}
+          RESET_HOUR: ${{ vars.RESET_HOUR }}
+        run: node scripts/player-stats.mjs
+
+      - name: Simpan state stat pemain
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state/stats.json
+          key: stats-state-${{ github.run_id }}
