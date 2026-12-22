@@ -11,7 +11,7 @@ const PLAYERS = env.PLAYERS_FILE || "players.txt";
 const STATE = env.STATE_FILE || "state/live.json";
 const MODE = env.LIVE_MODE === "replace" ? "replace" : "edit";
 const LW = env.LONE_WOLF === "1" ? "lw" : "n";
-const INTERVAL = env.INTERVAL_MIN || "30";
+const INTERVAL = env.INTERVAL_MIN || "5";
 const TZ_H = env.TZ_OFFSET_H ? +env.TZ_OFFSET_H : 7;
 const RESET_H = env.RESET_HOUR ? +env.RESET_HOUR : 6;
 const DRY = env.DRY_RUN === "1";
